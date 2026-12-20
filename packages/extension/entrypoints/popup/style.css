@@ -1,0 +1,24 @@
+:root {
+  color-scheme: light dark;
+  --ok: #1f7a4d;
+  --warn: #a15c00;
+  --bad: #b3261e;
+  font: 14px/1.45 system-ui, sans-serif;
+}
+body { margin: 0; width: 340px; }
+main { padding: 14px 16px; border-top: 4px solid var(--ok); }
+body[data-level="caution"] main { border-color: var(--warn); }
+body[data-level="danger"] main { border-color: var(--bad); }
+header { display: flex; align-items: center; justify-content: space-between; }
+h1 { font-size: 15px; margin: 0; letter-spacing: 0.02em; }
+.score { font-variant-numeric: tabular-nums; font-weight: 600; opacity: 0.7; }
+.level { font-size: 17px; font-weight: 600; margin: 8px 0 12px; color: var(--ok); }
+body[data-level="caution"] .level { color: var(--warn); }
+body[data-level="danger"] .level { color: var(--bad); }
+.host-label { margin: 0; font-size: 12px; opacity: 0.7; }
+.host { margin: 2px 0 10px; font: 15px/1.4 ui-monospace, monospace; word-break: break-all; }
+.host mark { background: var(--bad); color: #fff; border-radius: 2px; padding: 0 1px; }
+ul { margin: 0; padding-left: 18px; }
+li { margin-bottom: 6px; }
+li.legend { list-style: none; margin-left: -18px; font-size: 12px; opacity: 0.7; }
+.foot { margin: 12px 0 0; font-size: 11px; opacity: 0.6; }

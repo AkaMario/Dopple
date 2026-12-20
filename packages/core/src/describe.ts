@@ -31,6 +31,13 @@ export const LEVEL_LABEL: Record<Lang, Record<RiskLevel, string>> = {
   en: { none: "No impersonation signals", caution: "Check carefully", danger: "Possible impersonation" },
 };
 
+const SCRIPT_ES: Record<string, string> = {
+  Latin: "latino", Cyrillic: "cirílico", Greek: "griego", Armenian: "armenio", Arabic: "árabe",
+  Hebrew: "hebreo", Han: "chino", Hiragana: "hiragana", Katakana: "katakana", Hangul: "coreano",
+  Cherokee: "cheroqui", Georgian: "georgiano", Unknown: "desconocido",
+};
+const scriptName = (s: string, lang: Lang) => (lang === "es" ? SCRIPT_ES[s] ?? s : s);
+
 export function describeSignal(s: Signal, lang: Lang = "es", brands: readonly Brand[] = DEFAULT_BRANDS): string {
   const where = FIELD[lang][s.field];
   const brand = brands.find((b) => b.id === s.brandId)?.name ?? s.brandId ?? "";
@@ -41,7 +48,7 @@ export function describeSignal(s: Signal, lang: Lang = "es", brands: readonly Br
           ? `«${s.evidence}» en ${where} imita a ${brand} con caracteres que solo se le parecen.`
           : `${where[0]!.toUpperCase()}${where.slice(1)} menciona a ${brand}, pero no viene de un dominio oficial de ${brand}.`;
       case "mixed-script":
-        return `«${s.evidence}» en ${where} mezcla alfabetos (${s.scripts?.join(" + ")}).`;
+        return `«${s.evidence}» en ${where} mezcla alfabetos (${s.scripts?.map((x) => scriptName(x, lang)).join(" + ")}).`;
       case "link-mismatch":
         return `Un enlace muestra ${s.expected} pero lleva a ${s.actual}.`;
       case "reply-to-mismatch":

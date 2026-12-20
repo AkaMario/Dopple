@@ -1,0 +1,22 @@
+{
+  "name": "@doppel/extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "dev:firefox": "wxt -b firefox --mv3",
+    "build": "wxt build",
+    "build:firefox": "wxt build -b firefox --mv3",
+    "zip": "wxt zip",
+    "typecheck": "wxt prepare && tsc --noEmit",
+    "postinstall": "wxt prepare"
+  },
+  "dependencies": {
+    "@doppel/core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "wxt": "^0.21.5"
+  }
+}
