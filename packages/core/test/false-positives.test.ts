@@ -36,6 +36,17 @@ describe("sin falsos positivos", () => {
     none(envelope({ name: "Bancolombia", from: "alertasynotificaciones@an.notificacionesbancolombia.com.co" }));
   });
 
+  it("correo de mercadeo de Bancolombia desde correobancolombia.com (falso positivo reportado)", () => {
+    none(envelope({ name: "Bancolombia", from: "info@mercadeo.correobancolombia.com" }));
+    none(envelope({ name: "Bancolombia", from: "info@comunicaciones.correobancolombia.com.co" }));
+  });
+
+  it("remitente verificado por el proveedor: la marca en el nombre visible sola no alerta", () => {
+    const v = analyze({ ...envelope({ name: "Nequi", from: "hola@mercadeo.correosnq.com" }), providerVerified: true });
+    expect(v.level).toBe("none");
+    expect(v.providerVerified).toBe(true);
+  });
+
   it("nombres en ruso, ucraniano y griego", () => {
     none(envelope({ name: "Анна Павлова", from: "anna@yandex.ru" }));
     none(envelope({ name: "Олександр Шевченко", from: "o.shevchenko@ukr.net" }));

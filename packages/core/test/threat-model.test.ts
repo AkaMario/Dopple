@@ -71,4 +71,14 @@ describe("modelo de amenazas", () => {
     const v = analyze(envelope({ from: "a@b.com", auth: "mx.google.com; spf=pass; dkim=none; dmarc=fail (p=REJECT)" }));
     expect(v.score).toBe(20);
   });
+
+  it("la insignia de verificado no tapa un homóglifo ni un enlace engañoso", () => {
+    const homo = analyze({ ...envelope({ name: `B${CYR_A}ncolombia`, from: "alertas@dominio-cualquiera.xyz" }), providerVerified: true });
+    expect(homo.level).toBe("danger");
+    const link = analyze({
+      ...envelope({ name: "Bancolombia", from: "info@otra-marca.com", links: [["www.bancolombia.com", "https://bancolombia-seguro.xyz/login"]] }),
+      providerVerified: true,
+    });
+    expect(link.level).not.toBe("none");
+  });
 });

@@ -162,3 +162,52 @@ test("el aviso vuelve si Gmail redibuja el correo", async ({ context }) => {
   expect(await page.evaluate(() => document.querySelectorAll("[data-doppel-banner]").length)).toBe(1);
   expect(await page.evaluate(() => document.querySelector("[data-doppel-banner]")?.nextElementSibling?.classList.contains("a3s"))).toBe(true);
 });
+
+/** ¿Se ve (tiene caja) el elemento con esa clase dentro del Shadow DOM cerrado? Usa CDP, que sí entra. */
+async function shadowVisible(page: import("@playwright/test").Page, cls: string): Promise<boolean> {
+  const cdp = await page.context().newCDPSession(page);
+  type N = { nodeId: number; attributes?: string[]; children?: N[]; shadowRoots?: N[] };
+  const { root } = (await cdp.send("DOM.getDocument", { depth: -1, pierce: true })) as { root: N };
+  const find = (n: N): N | undefined => {
+    const a = n.attributes ?? [];
+    const i = a.indexOf("class");
+    if (i >= 0 && a[i + 1]!.split(/\s+/).includes(cls)) return n;
+    for (const c of [...(n.shadowRoots ?? []), ...(n.children ?? [])]) {
+      const f = find(c);
+      if (f) return f;
+    }
+    return undefined;
+  };
+  const node = find(root);
+  if (!node) return false;
+  try {
+    await cdp.send("DOM.getBoxModel", { nodeId: node.nodeId });
+    return true;
+  } catch {
+    return false; // sin caja: display none
+  } finally {
+    await cdp.detach();
+  }
+}
+
+test("abierto no muestra la barra «Ver detalles»; minimizado solo la barra", async ({ context }) => {
+  const page = await openGmail(context, gmailFixture("gmail-homoglyph.html"));
+  const banner = page.locator("[data-doppel-banner]");
+  await expect(banner).toHaveAttribute("data-doppel-collapsed", "false");
+  const open = (await banner.boundingBox())!;
+  expect(await shadowVisible(page, "mini")).toBe(false);
+  // El Shadow DOM es cerrado: se pulsa la × por su posición (esquina superior derecha).
+  // El recuadro mide como máximo 760 px aunque el host ocupe todo el ancho.
+  const right = open.x + Math.min(open.width, 760);
+  await page.mouse.click(right - 26, open.y + 26);
+  await expect(banner).toHaveAttribute("data-doppel-collapsed", "true");
+  const mini = (await banner.boundingBox())!;
+  // Minimizado es solo la barra; abierto es solo el aviso (sin la barra debajo).
+  expect(mini.height).toBeLessThan(60);
+  expect(await shadowVisible(page, "mini")).toBe(true);
+  expect(await shadowVisible(page, "head")).toBe(false);
+  expect(open.height - mini.height).toBeGreaterThan(100);
+  await page.mouse.click(right - 50, mini.y + mini.height / 2);
+  await expect(banner).toHaveAttribute("data-doppel-collapsed", "false");
+  expect((await banner.boundingBox())!.height).toBe(open.height);
+});

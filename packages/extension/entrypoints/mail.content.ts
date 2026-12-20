@@ -74,6 +74,7 @@ async function run(ctx: ContentScriptContext, adapter: MailAdapter) {
       lang: resolveLang(settings.lang),
       brands,
       sender: msg.envelope.from,
+      provider: adapter.name,
       collapsed: state.collapsed,
       onToggle: (collapsed) => (state.collapsed = collapsed),
       onTrust: (brandId, domain) => {

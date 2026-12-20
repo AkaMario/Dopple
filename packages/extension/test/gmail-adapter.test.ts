@@ -137,3 +137,21 @@ describe("aviso: minimizar y ver detalles", () => {
     expect(host.dataset.doppelCollapsed).toBe("true");
   });
 });
+
+describe("insignia de remitente verificado (Gmail)", () => {
+  const mail = (header: string, name = "Bancolombia", body = "<p>Hola</p>") => {
+    document.body.innerHTML = `<div class="adn" data-message-id="#m1"><div class="gE"><h3 class="iw"><span class="gD" email="info@mercadeo.correobancolombia.com" name="${name}">${name}</span>${header}</h3></div><div class="ii gt"><div class="a3s">${body}</div></div></div>`;
+    return readOpenMessages(document)[0]!;
+  };
+
+  it("la lee de la cabecera y baja la alerta por marca en el nombre", () => {
+    const msg = mail(`<span role="img" aria-label="Remitente verificado"></span>`);
+    expect(msg.envelope.providerVerified).toBe(true);
+  });
+
+  it("no la cuenta si no está, si viene del cuerpo o si es parte del nombre visible", () => {
+    expect(mail("").envelope.providerVerified).toBeUndefined();
+    expect(mail("", "Bancolombia", `<img alt="Verified sender" src="x.png">`).envelope.providerVerified).toBeUndefined();
+    expect(mail(`<span data-tooltip="Bancolombia verificado"></span>`, "Bancolombia verificado").envelope.providerVerified).toBeUndefined();
+  });
+});

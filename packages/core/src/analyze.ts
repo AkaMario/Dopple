@@ -18,6 +18,13 @@ export const WEIGHTS: Readonly<Record<SignalKind, { weight: number; cap: number 
   "dmarc-fail": { weight: 20, cap: 20 },
 };
 
+/**
+ * Peso de «la marca del nombre visible no coincide con el dominio» cuando el
+ * proveedor verificó al remitente: sola no basta para alertar (el dominio
+ * suele ser uno nuevo de la propia marca), pero sigue sumando si hay más señales.
+ */
+export const VERIFIED_SENDER_BRAND_WEIGHT = 20;
+
 export const LEVEL_THRESHOLDS = { caution: 30, danger: 60 } as const;
 
 export interface AnalyzeOptions {
@@ -83,9 +90,9 @@ export function levelFor(points: number): RiskLevel {
   return "none";
 }
 
-function verdict(signals: readonly Signal[]): Verdict {
+function verdict(signals: readonly Signal[], providerVerified = false): Verdict {
   const points = score(signals);
-  return { version: 1, score: points, level: levelFor(points), signals, unicodeVersion: UNICODE_VERSION };
+  return { version: 1, score: points, level: levelFor(points), signals, unicodeVersion: UNICODE_VERSION, ...(providerVerified ? { providerVerified } : {}) };
 }
 
 /** Analiza un correo. Función pura: no toca el DOM ni la red. */
@@ -136,7 +143,14 @@ export function analyze(envelope: EmailEnvelope, options: AnalyzeOptions = {}): 
     out.add({ kind: "dmarc-fail", field: "auth-results", evidence: "dmarc=fail" });
   }
 
-  return verdict(out.list);
+  // Remitente verificado por el proveedor: baja el peso de la marca en el nombre
+  // visible escrita normal. Un homóglifo, un enlace engañoso o un DMARC fallido
+  // siguen contando completos.
+  const verified = envelope.providerVerified === true;
+  const signals = verified
+    ? out.list.map((s) => (s.kind === "brand-impersonation" && s.field === "display-name" && !s.homoglyph ? { ...s, weight: VERIFIED_SENDER_BRAND_WEIGHT } : s))
+    : out.list;
+  return verdict(signals, verified);
 }
 
 /** Analiza solo el dominio de una URL (p. ej. la pestaña activa). */

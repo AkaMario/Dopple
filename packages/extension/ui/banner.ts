@@ -15,6 +15,7 @@ const COLORS = {
 const CSS = `
 :host { all: initial; display: block; margin: 8px 0 14px; }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 .box { font: 14px/1.45 "Google Sans", Roboto, "Segoe UI", system-ui, sans-serif; color: #1f1f1f;
   border-radius: 12px; overflow: hidden; border: 1px solid; max-width: 760px; }
 .caution { background: #fffbeb; border-color: #fcd34d; }
@@ -127,6 +128,8 @@ export interface BannerOptions {
   sender?: { displayName: string; address: string };
   /** Se llama al minimizar (true) o volver a abrir (false) el aviso. */
   onToggle?: (collapsed: boolean) => void;
+  /** Nombre del proveedor de correo, para los textos («Gmail»). */
+  provider?: string;
   /** Mostrar el aviso minimizado: una barra con «Ver detalles». */
   collapsed?: boolean;
   /** El usuario confirmó que el dominio del remitente es legítimo para esa marca. */
@@ -136,7 +139,7 @@ export interface BannerOptions {
 }
 
 /** Crea el aviso (sin insertarlo). Devuelve null si el veredicto no amerita aviso. */
-export function createBanner(verdict: Verdict, { lang, brands, sender, onToggle, onTrust, collapsed = false, shadowMode = "closed" }: BannerOptions): HTMLElement | null {
+export function createBanner(verdict: Verdict, { lang, brands, sender, onToggle, onTrust, collapsed = false, provider, shadowMode = "closed" }: BannerOptions): HTMLElement | null {
   if (verdict.level === "none") return null;
   const level = verdict.level;
   const t = STRINGS[lang];
@@ -189,6 +192,8 @@ export function createBanner(verdict: Verdict, { lang, brands, sender, onToggle,
     const rest = brand.domains.length - 4;
     body.append(el("p", "row official", `${t.officialDomains(brand.name)} ${shown}${rest > 0 ? ` ${t.andMore(rest)}` : ""}`));
   }
+
+  if (verdict.providerVerified) body.append(el("p", "row", t.providerVerified(provider ?? "Gmail")));
 
   const why = el("p", "row");
   why.append(el("span", "label", t.why));

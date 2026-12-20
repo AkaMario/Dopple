@@ -4,7 +4,7 @@
 import { findSenderHeuristic, readLinks } from "../common.ts";
 import { GMAIL_MATCHES } from "../hosts.ts";
 import type { MailAdapter, OpenMessage } from "../types.ts";
-import { GMAIL, REPLY_TO_LABEL } from "./selectors.ts";
+import { GMAIL, REPLY_TO_LABEL, VERIFIED_LABEL } from "./selectors.ts";
 
 export type GmailMessage = OpenMessage;
 
@@ -38,6 +38,7 @@ export function readMessage(el: HTMLElement): OpenMessage | undefined {
       from: sender,
       ...(replyTo.length ? { replyTo } : {}),
       links: readLinks(body),
+      ...(hasVerifiedBadge(el, body, sender.displayName) ? { providerVerified: true } : {}),
     },
   };
 }
@@ -51,6 +52,28 @@ function findSender(el: HTMLElement, body: HTMLElement): { displayName: string; 
     }
   }
   return findSenderHeuristic(el, body);
+}
+
+/**
+ * ¿Muestra Gmail la insignia de verificado junto al remitente? Solo mira la
+ * cabecera (nunca el cuerpo) y descarta el elemento del remitente y su nombre
+ * visible, para que un nombre como «Banco verificado» no cuente.
+ */
+export function hasVerifiedBadge(el: HTMLElement, body: HTMLElement, displayName: string): boolean {
+  const name = displayName.trim().toLowerCase();
+  for (const header of el.querySelectorAll<HTMLElement>(GMAIL.header)) {
+    if (header.contains(body) || body.contains(header)) continue;
+    for (const node of header.querySelectorAll<HTMLElement>(GMAIL.verifiedBadge)) {
+      if (node.hasAttribute("email") || node.querySelector("[email]")) continue;
+      const label = [node.getAttribute("aria-label"), node.getAttribute("data-tooltip"), node.getAttribute("alt")]
+        .filter((x): x is string => x !== null)
+        .join(" ")
+        .toLowerCase();
+      const rest = name ? label.split(name).join(" ") : label;
+      if (VERIFIED_LABEL.test(rest)) return true;
+    }
+  }
+  return false;
 }
 
 function readReplyTo(el: HTMLElement): string[] {

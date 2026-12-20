@@ -1,4 +1,4 @@
-export { analyze, analyzeUrl, levelFor, LEVEL_THRESHOLDS, WEIGHTS } from "./analyze.ts";
+export { analyze, analyzeUrl, levelFor, LEVEL_THRESHOLDS, VERIFIED_SENDER_BRAND_WEIGHT, WEIGHTS } from "./analyze.ts";
 export type { AnalyzeOptions } from "./analyze.ts";
 export { DEFAULT_BRANDS, findBrandMentions } from "./brands.ts";
 export { describeSignal, LEVEL_LABEL } from "./describe.ts";

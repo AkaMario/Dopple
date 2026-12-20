@@ -16,6 +16,13 @@ export interface EmailEnvelope {
   authResults?: string;
   /** Enlaces del cuerpo: texto visible y destino real. */
   links: readonly EmailLink[];
+  /**
+   * El proveedor muestra al remitente como verificado (en Gmail, la insignia
+   * azul de BIMI con certificado VMC: el dueño del dominio demostró que la
+   * marca del logo es suya). Lo lee el adaptador de la interfaz del proveedor,
+   * nunca del cuerpo del correo.
+   */
+  providerVerified?: boolean;
 }
 
 export interface EmailLink {
@@ -68,6 +75,8 @@ export interface Verdict {
   level: RiskLevel;
   signals: readonly Signal[];
   unicodeVersion: string;
+  /** El proveedor marcó al remitente como verificado (ver EmailEnvelope). */
+  providerVerified?: boolean;
 }
 
 export interface Brand {

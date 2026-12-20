@@ -10,6 +10,15 @@ Si recibes un correo legítimo marcado como sospechoso, el aviso tiene el botón
 llegue a todos, abre un issue con el dominio del remitente y el resultado de
 DMARC del correo (Gmail: «Mostrar original»).
 
+Para confirmar un dominio nuevo, una vía rápida es su certificado de marca
+(VMC), que es lo que hace que Gmail muestre la insignia azul de verificado:
+
+```sh
+pnpm --filter @doppel/eval bimi mercadeo.correobancolombia.com
+```
+
+muestra la organización dueña del certificado y los dominios que cubre.
+
 | Marca | Dominio | Fuente | Verificado |
 | --- | --- | --- | --- |
 | Bancolombia | bancolombia.com, bancolombia.com.co | Sitio oficial; `correosospechoso@bancolombia.com.co` es su buzón de reporte | Sí |
@@ -17,6 +26,7 @@ DMARC del correo (Gmail: «Mostrar original»).
 | Bancolombia | notificacionesbancolombia.com | [Centro de ayuda de Bancolombia](https://www.bancolombia.com/centro-de-ayuda/preguntas-frecuentes/correos-reales-nueva-imagen): `validaciondeseguridad@notificacionesbancolombia.com`; alertas desde `ayn.notificacionesbancolombia.com` | Sí |
 | Bancolombia | notificacionesbancolombia.com.co | [Bancolombia en X](https://x.com/Bancolombia/status/1974794134515802222) confirma `an.notificacionesbancolombia.com.co` | Sí |
 | Bancolombia | infobancolombia.com | Correo real «Llegó tu informe Bancolombia 2026» con DMARC `pass` (p=REJECT) desde `tubienestarfinanciero.infobancolombia.com`, 2026-12-18 | Sí |
+| Bancolombia | correobancolombia.com, correobancolombia.com.co | Correo real de mercadeo desde `mercadeo.correobancolombia.com` (insignia de verificado en Gmail), 2026-12-20. Su registro BIMI apunta a un certificado VMC de DigiCert emitido a «Bancolombia S.A.» (Medellín, marca registrada) que cubre `mercadeo.correobancolombia.com`, `comunicaciones.correobancolombia.com` y `correobancolombia.com.co`; los reportes DMARC van a `bancolombia.com.co` | Sí |
 | DIAN | dian.gov.co | [DIAN: verificación de correos](https://www.dian.gov.co/atencionciudadano/Seguridad-de-la-Informacion/Paginas/Verificacion-de-correos.aspx): solo `@dian.gov.co` | Sí |
 | Nequi | nequi.com.co | Sitio oficial | Falta confirmar el dominio de envío |
 | Davivienda | davivienda.com | Sitio oficial | Falta confirmar el dominio de envío |

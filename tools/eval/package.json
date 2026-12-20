@@ -7,6 +7,7 @@
   "scripts": {
     "corpus": "node generate-corpus.ts",
     "eval": "node evaluate.ts",
+    "bimi": "node bimi.ts",
     "test": "node evaluate.ts --check",
     "typecheck": "tsc -p tsconfig.json"
   },
