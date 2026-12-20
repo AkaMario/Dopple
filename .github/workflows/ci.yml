@@ -62,4 +62,6 @@ jobs:
         with:
           name: doppel-extension
           path: packages/extension/.output/*.zip
+          # .output empieza con punto: upload-artifact omite lo oculto por defecto.
+          include-hidden-files: true
           if-no-files-found: error
