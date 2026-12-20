@@ -21,6 +21,7 @@ export default defineConfig({
     // pestañas de correo que ya estaban abiertas al instalar.
     // Sin <all_urls>, sin tabs, sin webRequest.
     permissions: ["activeTab", "storage", "scripting"],
+    action: { default_icon: { 16: "state/neutral-16.png", 32: "state/neutral-32.png" }, default_title: "Doppel" },
     host_permissions: MAIL_MATCHES,
     content_security_policy: {
       extension_pages: "script-src 'self'; object-src 'none'; base-uri 'none'",

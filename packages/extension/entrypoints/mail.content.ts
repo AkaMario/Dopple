@@ -5,8 +5,9 @@
 import { analyze, type Verdict } from "@doppel/core";
 import { adapterForUrl } from "../adapters/index.ts";
 import { MAIL_MATCHES } from "../adapters/hosts.ts";
-import type { OpenMessage } from "../adapters/types.ts";
-import type { MailStatus } from "../lib/messages.ts";
+import type { MailAdapter, OpenMessage } from "../adapters/types.ts";
+import type { ContentScriptContext } from "wxt/utils/content-script-context";
+import { isPing, type MailStatus } from "../lib/messages.ts";
 import { brandsFor, loadSettings, onSettingsChanged, resolveLang } from "../lib/settings.ts";
 import { BANNER_ATTR, createBanner } from "../ui/banner.ts";
 
@@ -25,82 +26,101 @@ export default defineContentScript({
   async main(ctx) {
     const adapter = adapterForUrl(location.href);
     if (!adapter) return;
-
-    // Si una versión anterior de Doppel dejó banners (actualización), quitarlos.
-    for (const b of document.querySelectorAll(`[${BANNER_ATTR}]`)) b.remove();
-
-    let settings = await loadSettings();
-    let states = new WeakMap<HTMLElement, State>();
-    let lastReport = "";
-
-    const render = (msg: OpenMessage): State | null => {
-      const fingerprint = JSON.stringify(msg.envelope);
-      const prev = states.get(msg.element);
-      if (prev && prev.fingerprint === fingerprint && (prev.dismissed || prev.banner === null || prev.banner.isConnected)) {
-        return prev;
-      }
-      prev?.banner?.remove();
-      if (!settings.enabled) return null;
-
-      const brands = brandsFor(settings);
-      const verdict = analyze(msg.envelope, { brands });
-      const state: State = { fingerprint, banner: null, dismissed: false, verdict };
-      states.set(msg.element, state);
-      state.banner = createBanner(verdict, {
-        lang: resolveLang(settings.lang),
-        brands,
-        onDismiss: () => (state.dismissed = true),
-      });
-      if (state.banner) msg.body.before(state.banner);
-      return state;
-    };
-
-    const report = (messages: OpenMessage[], results: (State | null)[]) => {
-      let worst: { verdict: Verdict; msg: OpenMessage } | null = null;
-      results.forEach((s, i) => {
-        if (s && (!worst || RANK[s.verdict.level] > RANK[worst.verdict.level] || (RANK[s.verdict.level] === RANK[worst.verdict.level] && s.verdict.score > worst.verdict.score))) {
-          worst = { verdict: s.verdict, msg: messages[i]! };
-        }
-      });
-      const w = worst as { verdict: Verdict; msg: OpenMessage } | null;
-      const status: MailStatus = {
-        type: "mail-status",
-        provider: adapter.name,
-        messages: settings.enabled ? messages.length : 0,
-        verdict: w?.verdict ?? null,
-        sender: w ? { ...w.msg.envelope.from } : null,
-      };
-      const key = JSON.stringify(status);
-      if (key === lastReport) return;
-      lastReport = key;
+    try {
+      await run(ctx, adapter);
+    } catch (err) {
+      console.error("[Doppel]", err);
+      const status: MailStatus = { type: "mail-status", provider: adapter.name, messages: 0, verdict: null, sender: null, error: String(err) };
       browser.runtime.sendMessage(status).catch(() => {});
-    };
-
-    const scan = () => {
-      if (ctx.isInvalid) return;
-      const messages = adapter.readOpenMessages(document);
-      report(messages, messages.map(render));
-    };
-
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const observer = new MutationObserver(() => {
-      clearTimeout(timer);
-      timer = setTimeout(scan, 200);
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
-    ctx.onInvalidated(() => {
-      observer.disconnect();
-      for (const b of document.querySelectorAll(`[${BANNER_ATTR}]`)) b.remove();
-    });
-
-    onSettingsChanged((s) => {
-      settings = s;
-      for (const b of document.querySelectorAll(`[${BANNER_ATTR}]`)) b.remove();
-      states = new WeakMap();
-      lastReport = "";
-      scan();
-    });
-
-    scan();
+    }
   },
 });
+
+async function run(ctx: ContentScriptContext, adapter: MailAdapter) {
+  // Si una versión anterior de Doppel dejó banners (actualización), quitarlos.
+  for (const b of document.querySelectorAll(`[${BANNER_ATTR}]`)) b.remove();
+
+  let settings = await loadSettings();
+  let states = new WeakMap<HTMLElement, State>();
+  let lastReport = "";
+  let lastStatus: MailStatus | null = null;
+
+  // El popup pregunta si Doppel corre en esta pestaña; se responde con el último estado.
+  browser.runtime.onMessage.addListener((msg: unknown, _sender, sendResponse: (r: unknown) => void) => {
+    if (!isPing(msg)) return;
+    sendResponse(lastStatus);
+    return true;
+  });
+
+  const render = (msg: OpenMessage): State | null => {
+    const fingerprint = JSON.stringify(msg.envelope);
+    const prev = states.get(msg.element);
+    if (prev && prev.fingerprint === fingerprint && (prev.dismissed || prev.banner === null || prev.banner.isConnected)) {
+      return prev;
+    }
+    prev?.banner?.remove();
+    if (!settings.enabled) return null;
+
+    const brands = brandsFor(settings);
+    const verdict = analyze(msg.envelope, { brands });
+    const state: State = { fingerprint, banner: null, dismissed: false, verdict };
+    states.set(msg.element, state);
+    state.banner = createBanner(verdict, {
+      lang: resolveLang(settings.lang),
+      brands,
+      onDismiss: () => (state.dismissed = true),
+    });
+    if (state.banner) msg.body.before(state.banner);
+    return state;
+  };
+
+  const report = (messages: OpenMessage[], results: (State | null)[]) => {
+    let worst: { verdict: Verdict; msg: OpenMessage } | null = null;
+    results.forEach((s, i) => {
+      if (s && (!worst || RANK[s.verdict.level] > RANK[worst.verdict.level] || (RANK[s.verdict.level] === RANK[worst.verdict.level] && s.verdict.score > worst.verdict.score))) {
+        worst = { verdict: s.verdict, msg: messages[i]! };
+      }
+    });
+    const w = worst as { verdict: Verdict; msg: OpenMessage } | null;
+    const status: MailStatus = {
+      type: "mail-status",
+      provider: adapter.name,
+      messages: settings.enabled ? messages.length : 0,
+      verdict: w?.verdict ?? null,
+      sender: w ? { ...w.msg.envelope.from } : null,
+    };
+    lastStatus = status;
+    const key = JSON.stringify(status);
+    if (key === lastReport) return;
+    lastReport = key;
+    browser.runtime.sendMessage(status).catch(() => {});
+  };
+
+  const scan = () => {
+    if (ctx.isInvalid) return;
+    const messages = adapter.readOpenMessages(document);
+    report(messages, messages.map(render));
+  };
+
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const observer = new MutationObserver(() => {
+    clearTimeout(timer);
+    timer = setTimeout(scan, 200);
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+  ctx.onInvalidated(() => {
+    observer.disconnect();
+    for (const b of document.querySelectorAll(`[${BANNER_ATTR}]`)) b.remove();
+  });
+
+  onSettingsChanged((s) => {
+    settings = s;
+    for (const b of document.querySelectorAll(`[${BANNER_ATTR}]`)) b.remove();
+    states = new WeakMap();
+    lastReport = "";
+    scan();
+  });
+
+  console.info(`[Doppel] activo en ${adapter.name}`);
+  scan();
+}

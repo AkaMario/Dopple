@@ -10,6 +10,15 @@ export interface MailStatus {
   verdict: Verdict | null;
   /** Remitente del correo con el veredicto más grave, para mostrarlo en el popup. */
   sender: { displayName: string; address: string } | null;
+  /** Error del content script, si lo hubo, para mostrarlo en el popup. */
+  error?: string;
 }
+
+/** El popup pregunta al content script de la pestaña si está corriendo. */
+export interface Ping {
+  type: "doppel-ping";
+}
+
+export const isPing = (m: unknown): m is Ping => typeof m === "object" && m !== null && (m as Ping).type === "doppel-ping";
 
 export const statusKey = (tabId: number) => `tab:${tabId}`;

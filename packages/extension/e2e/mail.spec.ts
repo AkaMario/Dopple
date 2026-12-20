@@ -124,3 +124,19 @@ test("Yahoo Mail: aviso dentro del correo", async ({ context }) => {
   const page = await openMail(context, "https://mail.yahoo.com/d/folders/1/messages/1", gmailFixture("yahoo-brand.html"));
   await expect(page.locator("[data-doppel-banner]")).toHaveAttribute("data-doppel-level", "danger");
 });
+
+test("popup en la bandeja de Gmail sin correo abierto, sin estado guardado", async ({ context, extensionId }) => {
+  await openGmail(context, '<!doctype html><html><body><div role="main"><table><tr><td>Bandeja</td></tr></table></div></body></html>');
+  const popup = await context.newPage();
+  // El popup se abre como pestaña: se le hace creer que la pestaña activa es Gmail
+  // y se borra el estado guardado para que tenga que preguntarle al content script.
+  await popup.addInitScript(() => {
+    const realQuery = chrome.tabs.query.bind(chrome.tabs);
+    chrome.tabs.query = (async () => realQuery({ url: "https://mail.google.com/*" })) as typeof chrome.tabs.query;
+  });
+  await popup.goto(`chrome-extension://${extensionId}/options.html`);
+  await popup.waitForTimeout(800);
+  await popup.evaluate(() => chrome.storage.session.clear());
+  await popup.goto(`chrome-extension://${extensionId}/popup.html`);
+  await expect(popup.locator("#level")).toHaveText(/Abre un correo|Open an email/);
+});
