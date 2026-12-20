@@ -1,0 +1,16 @@
+From: "SIMIT" <info@fcm.org.co>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Novedades de tu cuenta
+Date: Fri, 05 Feb 2027 14:00:00 +0000
+Message-ID: <330.co-brand-official@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: co-brand-official
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Hola, te escribimos para informarte sobre tu cuenta.</p>
+<p><a href="https://www.fcm.org.co/personas">Consultar</a></p>
+</body></html>

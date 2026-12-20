@@ -1,11 +1,16 @@
 {
-  "legit": 200,
-  "phishing": 100,
-  "detectionRate": 0.97,
-  "falsePositiveRate": 0.01,
+  "legit": 272,
+  "phishing": 272,
+  "detectionRate": 0.9779411764705882,
+  "falsePositiveRate": 0.007352941176470588,
   "byTechnique": {
     "legit/brand-official": {
       "total": 40,
+      "flagged": 0,
+      "rate": 0
+    },
+    "legit/co-brand-official": {
+      "total": 72,
       "flagged": 0,
       "rate": 0
     },
@@ -83,6 +88,21 @@
       "total": 2,
       "flagged": 2,
       "rate": 1
+    },
+    "phishing/co-display-name": {
+      "total": 65,
+      "flagged": 65,
+      "rate": 1
+    },
+    "phishing/co-embedded-domain": {
+      "total": 36,
+      "flagged": 34,
+      "rate": 0.9444444444444444
+    },
+    "phishing/co-homoglyph": {
+      "total": 71,
+      "flagged": 70,
+      "rate": 0.9859154929577465
     },
     "phishing/display-homoglyph": {
       "total": 16,

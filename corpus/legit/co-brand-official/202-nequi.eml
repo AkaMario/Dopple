@@ -1,0 +1,18 @@
+From: "Nequi" <comunicaciones@em.nequi.com.co>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Tu pago fue recibido
+Date: Thu, 28 Jan 2027 10:00:00 +0000
+Message-ID: <302.co-brand-official@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: co-brand-official
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Hola, te escribimos para informarte sobre tu cuenta.</p>
+<p><a href="https://www.nequi.com.co/personas">Pagar factura</a></p>
+<p><a href="https://www.nequi.com.co">www.nequi.com.co</a></p>
+<p><a href="https://click.nequi.com.co/u/1">Cancelar suscripción</a></p>
+</body></html>

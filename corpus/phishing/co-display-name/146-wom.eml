@@ -1,0 +1,16 @@
+From: "WOM" <no-reply@atencion-usuarios.store>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?RmFjdHVyYSB2ZW5jaWRhOiBzdXNwZW5zacOzbiBkZWwgc2VydmljaW8=?=
+Date: Wed, 03 Mar 2027 06:00:00 +0000
+Message-ID: <418.co-display-name@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: co-display-name
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Para evitar sanciones, ingrese antes de 24 horas.</p>
+<p><a href="https://servicio-cliente.live/validar">Pagar ahora</a></p>
+</body></html>

@@ -1,0 +1,16 @@
+From: =?UTF-8?B?U9C1Z3Vyzr9zIEJvbMOtdmFy?= <soporte@atencion-usuarios.store>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?Q2l0YWNpw7NuIGp1ZGljaWFs?=
+Date: Mon, 22 Mar 2027 05:00:00 +0000
+Message-ID: <483.co-homoglyph@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: co-homoglyph
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Para evitar sanciones, ingrese antes de 24 horas.</p>
+<p><a href="https://centro-ayuda.shop/validar">Validar</a></p>
+</body></html>

@@ -22,6 +22,14 @@ interface CompiledKeyword {
   keys: string[];
 }
 
+/**
+ * Variante con cada «i» cambiada por «l». En muchas fuentes «lCETEX» se ve
+ * igual que «ICETEX» y «1» como «I», pero el skeleton de Unicode no las une
+ * (lleva «I» mayúscula a «l», no al revés). Una coincidencia así nunca es la
+ * marca escrita normal, así que siempre cuenta como homóglifo.
+ */
+const iToL = (key: string) => key.replace(/i/g, "l");
+
 const cache = new WeakMap<readonly Brand[], CompiledKeyword[]>();
 
 function compile(brands: readonly Brand[]): CompiledKeyword[] {
@@ -30,8 +38,11 @@ function compile(brands: readonly Brand[]): CompiledKeyword[] {
     compiled = brands.flatMap((brand) =>
       brand.keywords.map((kw) => {
         const plain = kw.toLowerCase().split(/\s+/).filter(Boolean);
-        return { brand, plain, keys: plain.map(comparisonKey) };
-      }),
+        const keys = plain.map(comparisonKey);
+        const out = [{ brand, plain, keys }];
+        if (keys.some((k) => k.includes("i"))) out.push({ brand, plain, keys: keys.map(iToL) });
+        return out;
+      }).flat(),
     );
     cache.set(brands, compiled);
   }

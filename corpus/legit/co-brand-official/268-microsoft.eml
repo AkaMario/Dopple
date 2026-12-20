@@ -1,0 +1,17 @@
+From: "Microsoft" <comunicaciones@info.office365.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Tu pago fue recibido
+Date: Tue, 16 Feb 2027 16:00:00 +0000
+Message-ID: <368.co-brand-official@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: co-brand-official
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Hola, te escribimos para informarte sobre tu cuenta.</p>
+<p><a href="https://www.office365.com/tramites">Pagar factura</a></p>
+<p><a href="https://click.office365.com/u/67">Cancelar suscripción</a></p>
+</body></html>

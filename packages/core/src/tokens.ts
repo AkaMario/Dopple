@@ -37,8 +37,12 @@ export function tokenize(text: string): Token[] {
   const flush = () => {
     if (current) {
       const key = comparisonKey(current);
+      // Variantes: todo en minúsculas («I» mayúscula se parece a «l», no a «i»),
+      // y solo las letras ASCII en minúsculas (en «ᏧIAN», la minúscula cheroqui
+      // de «Ꮷ» ya no se parece a «d», pero la «I» sí debe leerse como «i»).
       const lower = comparisonKey(current.toLowerCase());
-      tokens.push({ original: current, plain: plainForm(current), key, keys: key === lower ? [key] : [key, lower] });
+      const asciiLower = comparisonKey(current.replace(/[A-Z]/g, (c) => c.toLowerCase()));
+      tokens.push({ original: current, plain: plainForm(current), key, keys: [...new Set([key, lower, asciiLower])] });
     }
     current = "";
   };

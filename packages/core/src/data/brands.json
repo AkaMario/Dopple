@@ -17,7 +17,8 @@
         "notificacionesbancolombia.com.co",
         "infobancolombia.com",
         "correobancolombia.com",
-        "correobancolombia.com.co"
+        "correobancolombia.com.co",
+        "bancolombia.co"
       ]
     },
     {
@@ -37,7 +38,36 @@
         "davivienda"
       ],
       "domains": [
-        "davivienda.com"
+        "davivienda.com",
+        "davivienda.com.hn",
+        "davivienda.com.pa",
+        "davivienda.com.sv",
+        "davivienda.cr",
+        "daviviendaintl.com",
+        "corredores.com"
+      ]
+    },
+    {
+      "id": "daviplata",
+      "name": "DaviPlata",
+      "keywords": [
+        "daviplata"
+      ],
+      "domains": [
+        "daviplata.com"
+      ]
+    },
+    {
+      "id": "bancodebogota",
+      "name": "Banco de Bogotá",
+      "keywords": [
+        "banco de bogota",
+        "bancodebogota"
+      ],
+      "domains": [
+        "bancodebogota.com",
+        "bancodebogota.com.co",
+        "bancodebogota.co"
       ]
     },
     {
@@ -52,7 +82,221 @@
         "bbva.mx",
         "bbva.es",
         "bbva.com.ar",
-        "bbva.pe"
+        "bbva.pe",
+        "bbvaapimarket.com",
+        "blueshellcloud.com",
+        "grupobbva.com",
+        "openweb.bbva"
+      ]
+    },
+    {
+      "id": "bancodeoccidente",
+      "name": "Banco de Occidente",
+      "keywords": [
+        "banco de occidente",
+        "bancodeoccidente"
+      ],
+      "domains": [
+        "bancodeoccidente.com.co"
+      ]
+    },
+    {
+      "id": "bancopopular",
+      "name": "Banco Popular",
+      "keywords": [
+        "banco popular",
+        "bancopopular"
+      ],
+      "domains": [
+        "bancopopular.com.co",
+        "bancopopular.co"
+      ]
+    },
+    {
+      "id": "avvillas",
+      "name": "Banco AV Villas",
+      "keywords": [
+        "av villas",
+        "avvillas"
+      ],
+      "domains": [
+        "avvillas.com.co",
+        "bancoavvillas.com.co"
+      ]
+    },
+    {
+      "id": "colpatria",
+      "name": "Scotiabank Colpatria",
+      "keywords": [
+        "colpatria",
+        "scotiabank"
+      ],
+      "domains": [
+        "scotiabankcolpatria.com",
+        "scotiabank.com",
+        "creditofacilcodensa.com"
+      ]
+    },
+    {
+      "id": "itau",
+      "name": "Itaú",
+      "keywords": [
+        "itau"
+      ],
+      "domains": [
+        "itau.co",
+        "itau.com"
+      ]
+    },
+    {
+      "id": "cajasocial",
+      "name": "Banco Caja Social",
+      "keywords": [
+        "banco caja social",
+        "bancocajasocial"
+      ],
+      "domains": [
+        "bancocajasocial.com",
+        "bancocajasocial.com.co",
+        "bancocajasocial.co"
+      ]
+    },
+    {
+      "id": "bancoagrario",
+      "name": "Banco Agrario",
+      "keywords": [
+        "banco agrario",
+        "bancoagrario"
+      ],
+      "domains": [
+        "bancoagrario.gov.co"
+      ]
+    },
+    {
+      "id": "falabella",
+      "name": "Falabella",
+      "keywords": [
+        "falabella",
+        "banco falabella"
+      ],
+      "domains": [
+        "falabella.com.co",
+        "falabella.com",
+        "bancofalabella.com.co"
+      ]
+    },
+    {
+      "id": "nu",
+      "name": "Nu Colombia",
+      "keywords": [
+        "nu colombia",
+        "nubank"
+      ],
+      "domains": [
+        "nu.com.co",
+        "nubank.com.br",
+        "nu.com.br",
+        "nu.com.mx",
+        "nu.co",
+        "nu.com"
+      ]
+    },
+    {
+      "id": "lulobank",
+      "name": "Lulo Bank",
+      "keywords": [
+        "lulo bank",
+        "lulobank"
+      ],
+      "domains": [
+        "lulobank.com"
+      ]
+    },
+    {
+      "id": "gnbsudameris",
+      "name": "Banco GNB Sudameris",
+      "keywords": [
+        "sudameris",
+        "gnb sudameris"
+      ],
+      "domains": [
+        "gnbsudameris.com.co"
+      ]
+    },
+    {
+      "id": "pichincha",
+      "name": "Banco Pichincha",
+      "keywords": [
+        "banco pichincha",
+        "bancopichincha"
+      ],
+      "domains": [
+        "bancopichincha.com.co"
+      ]
+    },
+    {
+      "id": "movii",
+      "name": "MOVii",
+      "keywords": [
+        "movii"
+      ],
+      "domains": [
+        "movii.com.co"
+      ]
+    },
+    {
+      "id": "pse",
+      "name": "PSE",
+      "keywords": [
+        "pse"
+      ],
+      "domains": [
+        "achcolombia.com.co",
+        "pse.com.co"
+      ],
+      "uppercaseOnly": true
+    },
+    {
+      "id": "credibanco",
+      "name": "Credibanco",
+      "keywords": [
+        "credibanco"
+      ],
+      "domains": [
+        "credibanco.com"
+      ]
+    },
+    {
+      "id": "redeban",
+      "name": "Redeban",
+      "keywords": [
+        "redeban"
+      ],
+      "domains": [
+        "redeban.com"
+      ]
+    },
+    {
+      "id": "efecty",
+      "name": "Efecty",
+      "keywords": [
+        "efecty"
+      ],
+      "domains": [
+        "efecty.com.co",
+        "payty.com",
+        "efectyvirtual.com"
+      ]
+    },
+    {
+      "id": "wompi",
+      "name": "Wompi",
+      "keywords": [
+        "wompi"
+      ],
+      "domains": [
+        "wompi.co",
+        "wompi.com"
       ]
     },
     {
@@ -65,6 +309,383 @@
         "dian.gov.co"
       ],
       "uppercaseOnly": true
+    },
+    {
+      "id": "registraduria",
+      "name": "Registraduría Nacional",
+      "keywords": [
+        "registraduria"
+      ],
+      "domains": [
+        "registraduria.gov.co"
+      ]
+    },
+    {
+      "id": "policia",
+      "name": "Policía Nacional",
+      "keywords": [
+        "policia nacional"
+      ],
+      "domains": [
+        "policia.gov.co"
+      ]
+    },
+    {
+      "id": "fiscalia",
+      "name": "Fiscalía General de la Nación",
+      "keywords": [
+        "fiscalia"
+      ],
+      "domains": [
+        "fiscalia.gov.co"
+      ]
+    },
+    {
+      "id": "ramajudicial",
+      "name": "Rama Judicial",
+      "keywords": [
+        "rama judicial",
+        "ramajudicial"
+      ],
+      "domains": [
+        "ramajudicial.gov.co",
+        "cendoj.ramajudicial.gov.co"
+      ]
+    },
+    {
+      "id": "simit",
+      "name": "SIMIT",
+      "keywords": [
+        "simit"
+      ],
+      "domains": [
+        "fcm.org.co"
+      ]
+    },
+    {
+      "id": "runt",
+      "name": "RUNT",
+      "keywords": [
+        "runt"
+      ],
+      "domains": [
+        "runt.gov.co",
+        "runt.com.co"
+      ],
+      "uppercaseOnly": true
+    },
+    {
+      "id": "colpensiones",
+      "name": "Colpensiones",
+      "keywords": [
+        "colpensiones"
+      ],
+      "domains": [
+        "colpensiones.gov.co"
+      ]
+    },
+    {
+      "id": "migracion",
+      "name": "Migración Colombia",
+      "keywords": [
+        "migracion colombia"
+      ],
+      "domains": [
+        "migracioncolombia.gov.co"
+      ]
+    },
+    {
+      "id": "icetex",
+      "name": "ICETEX",
+      "keywords": [
+        "icetex"
+      ],
+      "domains": [
+        "icetex.gov.co"
+      ]
+    },
+    {
+      "id": "superfinanciera",
+      "name": "Superintendencia Financiera",
+      "keywords": [
+        "superfinanciera",
+        "superintendencia financiera"
+      ],
+      "domains": [
+        "superfinanciera.gov.co"
+      ]
+    },
+    {
+      "id": "porvenir",
+      "name": "Porvenir",
+      "keywords": [
+        "porvenir"
+      ],
+      "domains": [
+        "porvenir.com.co",
+        "porvenir.com"
+      ],
+      "homoglyphOnly": true
+    },
+    {
+      "id": "proteccion",
+      "name": "Protección",
+      "keywords": [
+        "proteccion"
+      ],
+      "domains": [
+        "proteccion.com",
+        "proteccion.com.co"
+      ],
+      "homoglyphOnly": true
+    },
+    {
+      "id": "colfondos",
+      "name": "Colfondos",
+      "keywords": [
+        "colfondos"
+      ],
+      "domains": [
+        "colfondos.com.co",
+        "colfondos.info",
+        "colfondos.co"
+      ]
+    },
+    {
+      "id": "sura",
+      "name": "SURA",
+      "keywords": [
+        "sura",
+        "seguros sura",
+        "eps sura"
+      ],
+      "domains": [
+        "sura.com",
+        "segurossura.com.co",
+        "epssura.com",
+        "sura.com.co",
+        "sura.co",
+        "segurossura.com",
+        "epssura.com.co"
+      ]
+    },
+    {
+      "id": "sanitas",
+      "name": "Sanitas",
+      "keywords": [
+        "sanitas",
+        "colsanitas"
+      ],
+      "domains": [
+        "colsanitas.com",
+        "epssanitas.com"
+      ]
+    },
+    {
+      "id": "nuevaeps",
+      "name": "Nueva EPS",
+      "keywords": [
+        "nueva eps",
+        "nuevaeps"
+      ],
+      "domains": [
+        "nuevaeps.com.co"
+      ]
+    },
+    {
+      "id": "compensar",
+      "name": "Compensar",
+      "keywords": [
+        "compensar"
+      ],
+      "domains": [
+        "compensar.com"
+      ],
+      "homoglyphOnly": true
+    },
+    {
+      "id": "colsubsidio",
+      "name": "Colsubsidio",
+      "keywords": [
+        "colsubsidio"
+      ],
+      "domains": [
+        "colsubsidio.com",
+        "colsubsidio.com.co"
+      ]
+    },
+    {
+      "id": "cafam",
+      "name": "Cafam",
+      "keywords": [
+        "cafam"
+      ],
+      "domains": [
+        "cafam.com.co"
+      ]
+    },
+    {
+      "id": "comfama",
+      "name": "Comfama",
+      "keywords": [
+        "comfama"
+      ],
+      "domains": [
+        "comfama.com",
+        "comfama.com.co"
+      ]
+    },
+    {
+      "id": "segurosbolivar",
+      "name": "Seguros Bolívar",
+      "keywords": [
+        "seguros bolivar",
+        "segurosbolivar"
+      ],
+      "domains": [
+        "segurosbolivar.com",
+        "segurosbolivar.com.co",
+        "segurosbolivar.co"
+      ]
+    },
+    {
+      "id": "claro",
+      "name": "Claro",
+      "keywords": [
+        "claro"
+      ],
+      "domains": [
+        "claro.com.co",
+        "claro.co"
+      ],
+      "homoglyphOnly": true
+    },
+    {
+      "id": "movistar",
+      "name": "Movistar",
+      "keywords": [
+        "movistar"
+      ],
+      "domains": [
+        "movistar.co",
+        "telefonica.co",
+        "movistar.com.co"
+      ]
+    },
+    {
+      "id": "tigo",
+      "name": "Tigo",
+      "keywords": [
+        "tigo"
+      ],
+      "domains": [
+        "tigo.com.co",
+        "tigo.com"
+      ]
+    },
+    {
+      "id": "wom",
+      "name": "WOM",
+      "keywords": [
+        "wom"
+      ],
+      "domains": [
+        "wom.co"
+      ],
+      "uppercaseOnly": true
+    },
+    {
+      "id": "etb",
+      "name": "ETB",
+      "keywords": [
+        "etb"
+      ],
+      "domains": [
+        "etb.com.co",
+        "etb.com"
+      ],
+      "uppercaseOnly": true
+    },
+    {
+      "id": "epm",
+      "name": "EPM",
+      "keywords": [
+        "epm"
+      ],
+      "domains": [
+        "epm.com.co",
+        "grupo-epm.com",
+        "hidroituango.co",
+        "correoepm.com.co",
+        "epm.co"
+      ],
+      "uppercaseOnly": true
+    },
+    {
+      "id": "enel",
+      "name": "Enel",
+      "keywords": [
+        "enel"
+      ],
+      "domains": [
+        "enel.com.co"
+      ]
+    },
+    {
+      "id": "vanti",
+      "name": "Vanti",
+      "keywords": [
+        "vanti"
+      ],
+      "domains": [
+        "grupovanti.com"
+      ]
+    },
+    {
+      "id": "exito",
+      "name": "Éxito",
+      "keywords": [
+        "exito",
+        "grupo exito"
+      ],
+      "domains": [
+        "exito.com",
+        "grupoexito.com.co"
+      ],
+      "homoglyphOnly": true
+    },
+    {
+      "id": "alkosto",
+      "name": "Alkosto",
+      "keywords": [
+        "alkosto"
+      ],
+      "domains": [
+        "alkosto.com",
+        "alkosto.com.co",
+        "alkosto.co"
+      ]
+    },
+    {
+      "id": "homecenter",
+      "name": "Homecenter",
+      "keywords": [
+        "homecenter"
+      ],
+      "domains": [
+        "homecenter.com.co"
+      ]
+    },
+    {
+      "id": "rappi",
+      "name": "Rappi",
+      "keywords": [
+        "rappi"
+      ],
+      "domains": [
+        "rappi.com",
+        "rappi.com.co"
+      ]
     },
     {
       "id": "mercadolibre",
@@ -83,7 +704,95 @@
         "mercadopago.com",
         "mercadopago.com.co",
         "mercadopago.com.mx",
-        "mercadopago.com.ar"
+        "mercadopago.com.ar",
+        "mercadolibre.com.uy",
+        "mercadolibre.com.ni",
+        "mercadolibre.com.sv",
+        "mercadolibre.com.py",
+        "mercadolibre.com.bo",
+        "mercadolibre.co.cr",
+        "mercadolibre.com.pa",
+        "mercadolibre.com.do",
+        "mercadolibre.com.ve",
+        "mercadolibre.com.pe",
+        "mercadolibre.com.hn",
+        "mercadolibre.com.gt",
+        "mercadolivre.com"
+      ]
+    },
+    {
+      "id": "avianca",
+      "name": "Avianca",
+      "keywords": [
+        "avianca"
+      ],
+      "domains": [
+        "avianca.com",
+        "avianca.com.co"
+      ]
+    },
+    {
+      "id": "servientrega",
+      "name": "Servientrega",
+      "keywords": [
+        "servientrega"
+      ],
+      "domains": [
+        "servientrega.com",
+        "comprayamismo.com",
+        "servientrega.com.co"
+      ]
+    },
+    {
+      "id": "interrapidisimo",
+      "name": "Inter Rapidísimo",
+      "keywords": [
+        "interrapidisimo",
+        "inter rapidisimo"
+      ],
+      "domains": [
+        "interrapidisimo.com"
+      ]
+    },
+    {
+      "id": "coordinadora",
+      "name": "Coordinadora",
+      "keywords": [
+        "coordinadora"
+      ],
+      "domains": [
+        "coordinadora.com"
+      ],
+      "homoglyphOnly": true
+    },
+    {
+      "id": "472",
+      "name": "4-72",
+      "keywords": [
+        "4 72"
+      ],
+      "domains": [
+        "4-72.com.co"
+      ]
+    },
+    {
+      "id": "dhl",
+      "name": "DHL",
+      "keywords": [
+        "dhl"
+      ],
+      "domains": [
+        "dhl.com",
+        "dhlecommerce.be",
+        "dhl.de",
+        "dhl.pl",
+        "dhlfreight-news.com",
+        "dhlparcel.co.uk",
+        "dhlparcel.lu",
+        "dhlparcel.nl",
+        "dhlparcel.be",
+        "forwarding.dhl",
+        "dhlecommerce.nl"
       ]
     },
     {
@@ -135,6 +844,78 @@
         "apple.com"
       ],
       "homoglyphOnly": true
+    },
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "keywords": [
+        "netflix"
+      ],
+      "domains": [
+        "netflix.com",
+        "netflix.ca"
+      ]
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "keywords": [
+        "amazon"
+      ],
+      "domains": [
+        "amazon.com",
+        "amazon.eg",
+        "amazon.in",
+        "amazon.co.jp",
+        "amazon.ca",
+        "amazon.cn",
+        "amazon.com.br",
+        "amazon.com.au",
+        "amazon.nl",
+        "amazon.ae",
+        "amazon.sa",
+        "amazon.sg",
+        "amazon.pl",
+        "amazon.se",
+        "amazon.co.uk",
+        "amazon.de",
+        "amazon.cl",
+        "amazon.com.co",
+        "amazon.fr",
+        "amazon.ie",
+        "amazon.lu",
+        "amazon.it",
+        "amazon.es"
+      ]
+    },
+    {
+      "id": "meta",
+      "name": "Meta",
+      "keywords": [
+        "facebook",
+        "instagram",
+        "whatsapp",
+        "meta business"
+      ],
+      "domains": [
+        "facebook.com",
+        "facebookmail.com",
+        "instagram.com",
+        "whatsapp.com",
+        "meta.com",
+        "facebook.net",
+        "fbcdn.net",
+        "fbsbx.com",
+        "messenger.com",
+        "cdninstagram.com",
+        "igsonar.com",
+        "whatsapp.net",
+        "wa.me",
+        "facebooknews.com",
+        "facebook.com.co",
+        "facebook.co",
+        "instagram.co"
+      ]
     }
   ]
 }

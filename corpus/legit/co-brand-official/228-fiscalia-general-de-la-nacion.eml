@@ -1,0 +1,18 @@
+From: =?UTF-8?B?RmlzY2Fsw61hIEdlbmVyYWwgZGUgbGEgTmFjacOzbg==?= <notificaciones@info.fiscalia.gov.co>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Tu pago fue recibido
+Date: Fri, 05 Feb 2027 00:00:00 +0000
+Message-ID: <328.co-brand-official@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: co-brand-official
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Hola, te escribimos para informarte sobre tu cuenta.</p>
+<p><a href="https://www.fiscalia.gov.co/ayuda">Pagar factura</a></p>
+<p><a href="https://www.fiscalia.gov.co">www.fiscalia.gov.co</a></p>
+<p><a href="https://click.fiscalia.gov.co/u/27">Cancelar suscripción</a></p>
+</body></html>

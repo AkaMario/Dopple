@@ -1,0 +1,16 @@
+From: "Banco GNB Sudameris" <alertas@soporte-online.info>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Bloqueo preventivo de su cuenta
+Date: Mon, 22 Feb 2027 19:00:00 +0000
+Message-ID: <389.co-display-name@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: co-display-name
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Para evitar sanciones, ingrese antes de 24 horas.</p>
+<p><a href="https://mi-cuenta-web.icu/pago">Pagar ahora</a></p>
+</body></html>

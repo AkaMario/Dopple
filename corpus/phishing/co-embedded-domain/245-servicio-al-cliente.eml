@@ -1,0 +1,16 @@
+From: "Servicio al cliente" <no-reply@gnbsudameris.com.co.alertas-cuenta.top>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Bloqueo preventivo de su cuenta
+Date: Thu, 01 Apr 2027 03:00:00 +0000
+Message-ID: <517.co-embedded-domain@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: co-embedded-domain
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Para evitar sanciones, ingrese antes de 24 horas.</p>
+<p><a href="https://servicio-cliente.live/validar">Ver citación</a></p>
+</body></html>

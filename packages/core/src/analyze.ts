@@ -73,6 +73,20 @@ function checkText(
   }
 }
 
+/**
+ * Dominio oficial incrustado en otro: «bancolombia.com.co.pagos.xyz» o
+ * «bancolombia.com-seguro.net». El host no es oficial pero contiene un dominio
+ * oficial entero entre separadores, para que la vista rápida lea la marca.
+ */
+function checkEmbeddedDomain(out: SignalSet, host: string, field: SignalField, brands: readonly Brand[]) {
+  if (!host) return;
+  for (const b of brands) {
+    if (isOfficialHost(host, b)) continue;
+    const d = b.domains.find((x) => new RegExp(`(^|[.-])${x.replace(/[.]/g, "\\.")}([.-]|$)`).test(host));
+    if (d) out.add({ kind: "brand-impersonation", field, evidence: host, brandId: b.id, homoglyph: false });
+  }
+}
+
 /** Una marca es legítima para un host si el host es uno de sus dominios oficiales. */
 const officialFor = (host: string) => (b: Brand) => host !== "" && isOfficialHost(host, b);
 
@@ -104,12 +118,14 @@ export function analyze(envelope: EmailEnvelope, options: AnalyzeOptions = {}): 
   // Nombre visible y dominio del remitente.
   checkText(out, envelope.from.displayName, "display-name", brands, officialFor(fromHost));
   checkText(out, fromHost, "from-domain", brands, officialFor(fromHost));
+  checkEmbeddedDomain(out, fromHost, "from-domain", brands);
 
   // Reply-To.
   for (const addr of envelope.replyTo ?? []) {
     const host = hostFromAddress(addr);
     if (!host) continue;
     checkText(out, host, "reply-to", brands, officialFor(host));
+    checkEmbeddedDomain(out, host, "reply-to", brands);
     if (fromHost && baseDomain(host) !== baseDomain(fromHost)) {
       out.add({ kind: "reply-to-mismatch", field: "reply-to", evidence: addr, expected: fromHost, actual: host });
     }
@@ -121,6 +137,7 @@ export function analyze(envelope: EmailEnvelope, options: AnalyzeOptions = {}): 
     const hrefHost = hostFromUrl(link.href);
     if (!hrefHost) continue;
     checkText(out, hrefHost, "link-href", brands, officialFor(hrefHost));
+    checkEmbeddedDomain(out, hrefHost, "link-href", brands);
     // En el texto del enlace solo alertan las marcas escritas con homóglifos:
     // «Paga con PayPal» en la tienda de un comercio es normal.
     checkText(out, link.text, "link-text", brands, officialFor(hrefHost), { brandOnlyIfHomoglyph: true });
@@ -159,5 +176,6 @@ export function analyzeUrl(url: string, options: AnalyzeOptions = {}): Verdict {
   const out = new SignalSet();
   const host = hostFromUrl(url) || normalizeHost(url);
   checkText(out, host, "url", brands, officialFor(host));
+  checkEmbeddedDomain(out, host, "url", brands);
   return verdict(out.list);
 }

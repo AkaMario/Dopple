@@ -1,0 +1,18 @@
+From: "Colpensiones" <alertas@em.colpensiones.gov.co>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Tu pago fue recibido
+Date: Sat, 06 Feb 2027 04:00:00 +0000
+Message-ID: <332.co-brand-official@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: co-brand-official
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Hola, te escribimos para informarte sobre tu cuenta.</p>
+<p><a href="https://www.colpensiones.gov.co/ayuda">Ver detalle</a></p>
+<p><a href="https://www.colpensiones.gov.co">www.colpensiones.gov.co</a></p>
+<p><a href="https://click.colpensiones.gov.co/u/31">Cancelar suscripción</a></p>
+</body></html>

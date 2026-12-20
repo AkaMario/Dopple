@@ -30,12 +30,17 @@ navegador: ningún correo sale del equipo.
   lista de dominios de cada marca y su fuente está en [docs/marcas.md](docs/marcas.md).
 
 Doppel no detecta «contiene cirílico»: compara el *skeleton* de UTS #39 de
-cada nombre, dominio y enlace contra una lista de marcas de Latinoamérica, así
-que no penaliza correos legítimos en ruso, ucraniano o griego.
+cada nombre, dominio y enlace contra una lista de 72 marcas (bancos, billeteras,
+entidades del Estado, salud, pensiones, servicios públicos, telefonía,
+comercio y envíos de Colombia, más las globales más suplantadas), así que no
+penaliza correos legítimos en ruso, ucraniano o griego. Cada dominio oficial
+tiene evidencia verificable (certificado de marca VMC, certificado TLS de la
+organización o el mismo Microsoft 365): ver [docs/marcas.md](docs/marcas.md).
 
 | Señal | Peso |
 | --- | --- |
-| Marca protegida (por skeleton) fuera de sus dominios oficiales | 60 |
+| Marca protegida (por skeleton) fuera de sus dominios oficiales, o dominio oficial incrustado (`bancolombia.com.pagos.xyz`) | 60 |
+| Lo mismo, pero Gmail muestra al remitente como verificado (BIMI) y la marca está escrita normal | 20 |
 | Scripts mezclados en una palabra | 30 |
 | Enlace cuyo texto muestra otro dominio (por enlace, tope 50) | 25 |
 | DMARC `fail` | 20 |
@@ -46,13 +51,20 @@ Niveles: 0–29 sin aviso, 30–59 «Revisa con cuidado», 60+ «Posible suplant
 
 ## Métricas
 
-Sobre el corpus sintético de `corpus/` (300 correos), medido en cada PR:
+Sobre el corpus sintético de `corpus/` (544 correos), medido en cada PR:
 
 | Métrica | Valor | Objetivo |
 | --- | --- | --- |
-| Detección de phishing (100 correos) | 97,0 % | ≥ 95 % |
-| Falsos positivos (200 legítimos, 12 idiomas) | 1,0 % | < 1 % |
-| Tiempo por correo, p95 | ~1 ms | < 50 ms |
+| Detección de phishing (272 correos) | 97,8 % | ≥ 95 % |
+| Falsos positivos (272 legítimos, 12 idiomas, las 72 marcas) | 0,7 % | < 1 % |
+| Tiempo por correo, p95 | ~2 ms | < 50 ms |
+
+Además de los ejemplos fijos, las pruebas generan miles de ataques al azar
+contra **cada** marca de la lista (letra cambiada por un homóglifo de otro
+alfabeto, caracteres invisibles, ancho completo, dominio oficial incrustado,
+enlaces que muestran el dominio oficial) y comprueban que ningún dominio o
+subdominio oficial da aviso. Los adaptadores se prueban con HTML recortado,
+nodos borrados y texto hostil al azar.
 
 Los dos falsos positivos son organizaciones reales cuyo nombre incluye una
 marca («Google Developer Group Medellín»); están en el corpus a propósito. El
@@ -74,7 +86,8 @@ packages/
   core/        motor de detección: función pura, sin dependencias de runtime
   extension/   extensión Manifest V3 (WXT): adaptadores de Gmail, Outlook y Yahoo, banner, indicador, popup, opciones
 tools/eval/    generador del corpus y script de métricas
-corpus/        300 correos .eml etiquetados
+tools/brands/  búsqueda de dominios de envío con evidencia (VMC, TLS, Microsoft 365)
+corpus/        544 correos .eml etiquetados
 docs/          modelo de amenazas y ADRs
 ```
 
@@ -105,13 +118,17 @@ Chrome estable ya no acepta `--load-extension`, así que las pruebas E2E usan el
 Chromium de Playwright, o el navegador que indiques con `PW_CHROMIUM_PATH`
 (por ejemplo `PW_CHROMIUM_PATH=/usr/bin/brave-browser`).
 
-La lista de marcas está en `packages/core/src/data/brands.json`. Las tablas de
+La lista de marcas está en `packages/core/src/data/brands.json`; para buscar y
+probar dominios de envío nuevos, `pnpm --filter @doppel/brands discover` (ver
+[docs/marcas.md](docs/marcas.md)). Las tablas de
 Unicode 17 se regeneran con `pnpm --filter @doppel/core gen:unicode`.
 
 ## Límites conocidos
 
 Ver [docs/modelo-de-amenazas.md](docs/modelo-de-amenazas.md). En resumen: no
-detecta typosquatting solo con letras latinas (`bancolombla.com`), no verifica
+detecta typosquatting solo con letras latinas (`bancolombla.com`, `m0vi1`),
+las marcas que son palabras comunes («Claro», «Protección») solo alertan si
+llevan homóglifos, «Nu» solo se reconoce como «Nu Colombia» o «Nubank», no verifica
 SPF/DKIM/DMARC por su cuenta, y en el correo web no lee `Authentication-Results`.
 Los adaptadores de Outlook y Yahoo están probados solo con páginas sintéticas.
 

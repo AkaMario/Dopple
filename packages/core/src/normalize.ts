@@ -12,9 +12,25 @@ const JOINERS = new Set([0x200c, 0x200d]);
 const LETTER = /[\p{L}\p{M}\p{N}]/u;
 const LATIN_LETTER = /\p{Script=Latin}/u;
 
-/** NFKC sin caracteres invisibles. No cambia mayúsculas. */
+/**
+ * NFKC sin caracteres invisibles. No cambia mayúsculas.
+ *
+ * NFKC se aplica solo cuando el resultado es ASCII visible (ａ→a, 𝐁→B, ﬁ→fi,
+ * ²→2). Si no, el carácter se deja como está: NFKC convierte algunos
+ * homóglifos en algo que ya no se parece a la letra que imitan («ϲ» sigma
+ * lunada → «ς», que no se parece a «c») o en «espacio + diacrítico» («ͺ» →
+ * « ͅ», que parte la palabra en dos y esconde la marca). Sin convertir, el
+ * skeleton los compara con la letra a la que se parecen.
+ */
 export function normalizeText(s: string): string {
-  return s.normalize("NFKC").replace(INVISIBLE, "");
+  return s
+    .normalize("NFC")
+    .replace(/[^\s]/gu, (c) => {
+      const k = c.normalize("NFKC");
+      return k !== c && /^[!-~]+$/.test(k) ? k : c;
+    })
+    .normalize("NFC")
+    .replace(INVISIBLE, "");
 }
 
 /** Escapa los caracteres invisibles para mostrarlos como evidencia. */

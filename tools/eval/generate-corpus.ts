@@ -7,6 +7,7 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { domainToASCII } from "node:url";
+import { DEFAULT_BRANDS } from "@doppel/core";
 
 const ROOT = resolve(import.meta.dirname, "../../corpus");
 
@@ -268,8 +269,52 @@ function phishing(): Mail[] {
   return out;
 }
 
+// ------------------------------------------- marcas de Colombia (brands.json)
+// Un correo legítimo y varios ataques por cada marca protegida, con los
+// nombres con los que firman de verdad («Banco de Bogotá», «Inter Rapidísimo»).
+
+const SENDER_USERS = ["notificaciones", "info", "alertas", "servicioalcliente", "noreply", "comunicaciones", "facturacion"];
+const SENDER_SUBS = ["", "", "mail.", "notificaciones.", "info.", "em."];
+const nameOf = (b: (typeof DEFAULT_BRANDS)[number]) => (b.id === "meta" ? "Facebook" : b.name);
+
+function colombiaLegit(): Mail[] {
+  return DEFAULT_BRANDS.map((b, i) => {
+    const d = b.domains[i % b.domains.length]!;
+    const links: [string, string][] = [[pick(["Ver detalle", "Pagar factura", "Consultar", "Ingresar"]), `https://www.${d}/${pick(["personas", "ayuda", "factura", "tramites"])}`]];
+    if (rand() < 0.5) links.push([`www.${d}`, `https://www.${d}`]);
+    if (rand() < 0.5) links.push(["Cancelar suscripción", `https://click.${d}/u/${i}`]);
+    return { label: "legit", technique: "co-brand-official", name: nameOf(b), address: `${pick(SENDER_USERS)}@${pick(SENDER_SUBS)}${d}`, subject: pick(["Tu factura está disponible", "Confirmación de tu trámite", "Novedades de tu cuenta", "Tu pago fue recibido"]), paragraphs: ["Hola, te escribimos para informarte sobre tu cuenta."], links };
+  });
+}
+
+function colombiaPhishing(): Mail[] {
+  const out: Mail[] = [];
+  const attacker = () => `${pick(["alertas", "soporte", "seguridad", "no-reply"])}@${pick(ATTACKER_DOMAINS)}`;
+  const link = (): [string, string] => [pick(["Pagar ahora", "Validar", "Rastrear envío", "Ver citación"]), `https://${pick(ATTACKER_DOMAINS)}/${pick(["pago", "validar", "guia"])}`];
+  const mail = (technique: string, name: string, address: string, links = [link()]): Mail => ({
+    label: "phishing", technique, name, address, subject: pick(["Su paquete no pudo ser entregado", "Tiene un comparendo pendiente", "Factura vencida: suspensión del servicio", "Citación judicial", "Bloqueo preventivo de su cuenta"]), paragraphs: ["Para evitar sanciones, ingrese antes de 24 horas."], links,
+  });
+  const alerting = DEFAULT_BRANDS.filter((b) => !b.homoglyphOnly);
+  // 1. Nombre real de la marca desde un dominio ajeno (una por marca que alerta por nombre).
+  for (const b of alerting) out.push(mail("co-display-name", b.uppercaseOnly ? nameOf(b).toUpperCase() : nameOf(b), attacker()));
+  // 2. Homóglifo en el nombre (incluye las marcas de palabra común).
+  for (const b of DEFAULT_BRANDS.filter((x) => /[a-z]/i.test(nameOf(x)))) {
+    const words = nameOf(b).split(" ");
+    const k = words.findIndex((w) => /[a-z]{3,}/i.test(w) && b.keywords.some((kw) => kw.includes(slug(w).replace(/-/g, ""))));
+    const j = k < 0 ? 0 : k;
+    words[j] = homoglyphize(words[j]!);
+    out.push(mail("co-homoglyph", words.join(" "), attacker()));
+  }
+  // 3. Dominio oficial incrustado en el del atacante.
+  for (const b of DEFAULT_BRANDS.filter((_, i) => i % 2 === 0)) {
+    const d = b.domains[0]!;
+    out.push(mail("co-embedded-domain", pick(["Notificaciones", "Servicio al cliente", "Pagos"]), `no-reply@${pick([`${d}.${pick(ATTACKER_DOMAINS)}`, `${d.split(".")[0]}-pagos.${pick(["xyz", "top", "online"])}`])}`));
+  }
+  return out;
+}
+
 await rm(ROOT, { recursive: true, force: true });
-const all = [...legit(), ...phishing()];
+const all = [...legit(), ...phishing(), ...colombiaLegit(), ...colombiaPhishing()];
 const counts = { legit: 0, phishing: 0 };
 for (const m of all) {
   counts[m.label]++;
@@ -287,6 +332,7 @@ comercios en varios idiomas, pero ninguno es un correo real.
 
 - \`legit/\`: ${counts.legit} correos legítimos (español, inglés, ruso, ucraniano, griego, portugués, alemán, árabe, japonés, coreano, chino, hindi).
 - \`phishing/\`: ${counts.phishing} correos de phishing, una carpeta por técnica del modelo de amenazas.
+- \`co-*\`: un correo legítimo por cada marca de \`brands.json\` (bancos, entidades del Estado, salud, servicios públicos, comercio y envíos de Colombia) y ataques contra cada una: nombre real desde un dominio ajeno, homóglifos y dominio oficial incrustado.
 
 Cada archivo lleva las cabeceras \`X-Doppel-Label\` y \`X-Doppel-Technique\`.
 \`legit/tricky-brand-in-org-name\` son legítimos que hoy generan falso positivo,

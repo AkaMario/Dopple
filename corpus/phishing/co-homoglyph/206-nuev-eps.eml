@@ -1,0 +1,16 @@
+From: =?UTF-8?B?TnVldtCwIEVQUw==?= <alertas@validacion-segura.online>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Bloqueo preventivo de su cuenta
+Date: Sat, 20 Mar 2027 18:00:00 +0000
+Message-ID: <478.co-homoglyph@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: co-homoglyph
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Para evitar sanciones, ingrese antes de 24 horas.</p>
+<p><a href="https://verificacion24.site/guia">Rastrear envío</a></p>
+</body></html>
