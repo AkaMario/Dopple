@@ -21,7 +21,14 @@ const alerting = DEFAULT_BRANDS.filter((b) => !b.homoglyphOnly);
 const brandArb = fc.constantFrom(...DEFAULT_BRANDS);
 const label = fc.stringMatching(/^[a-z][a-z0-9]{1,10}$/);
 const tld = fc.constantFrom("xyz", "top", "com", "co", "net", "info", "online");
-const attackerDomain = fc.tuple(label, tld).map(([l, t]) => `${l}.${t}`).filter((d) => !DEFAULT_BRANDS.some((b) => b.domains.some((x) => d === x || d.endsWith(`.${x}`))));
+// Dominios al azar que no son de ninguna marca ni se llaman como una («dhl.co»
+// o «sura.xyz» sí deben alertar: son la marca en un dominio ajeno).
+const brandWords = new Set(DEFAULT_BRANDS.flatMap((b) => b.keywords.map((k) => k.replace(/\s+/g, ""))));
+const attackerDomain = fc
+  .tuple(label, tld)
+  .filter(([l]) => !brandWords.has(l))
+  .map(([l, t]) => `${l}.${t}`)
+  .filter((d) => !DEFAULT_BRANDS.some((b) => b.domains.some((x) => d === x || d.endsWith(`.${x}`))));
 
 /** Nombre visible con la primera forma de escribir la marca («Banco de Bogota», «DIAN»). */
 const shown = (b: Brand) => {
@@ -85,7 +92,9 @@ describe("ataques generados para cada marca", () => {
   it("la marca dentro del dominio del atacante alerta (marca.com.atacante.xyz, marca-seguridad.co)", async () => {
     await fc.assert(
       fc.property(fc.constantFrom(...alerting.filter((b) => !b.uppercaseOnly)), attackerDomain, fc.boolean(), (b, d, dashed) => {
-        const slug = b.keywords[0]!.replace(/\s+/g, "");
+        const kw = b.keywords[0]!;
+        // «4 72» se escribe «4-72» en un dominio; las demás, pegadas («bancodebogota»).
+        const slug = /^[\d ]+$/.test(kw) ? kw.replace(/ /g, "-") : kw.replace(/\s+/g, "");
         const host = dashed ? `${slug}-seguridad.${d}` : `${b.domains[0]}.${d}`;
         const v = analyze(envelope({ name: "Servicio al cliente", from: `x@${host}` }));
         expect(v.level, host).not.toBe("none");
@@ -143,6 +152,10 @@ describe("la marca legítima no alerta", () => {
       }),
       { numRuns: 500 },
     );
+  });
+
+  it("un dominio que se llama como la marca sí alerta (dhl.co)", () => {
+    expect(analyze(envelope({ name: "Tienda", from: "ventas@dhl.co" })).level).toBe("danger");
   });
 
   it("menciones normales de una marca en el texto de un enlace de un comercio no alertan", async () => {

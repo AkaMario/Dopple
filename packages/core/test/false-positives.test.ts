@@ -47,6 +47,11 @@ describe("sin falsos positivos", () => {
     expect(v.providerVerified).toBe(true);
   });
 
+  it("números que coinciden con 4-72 pegados no son la marca (hallado por las pruebas al azar)", () => {
+    none(envelope({ name: "Bancolombia", from: "notificaciones@a-472-0.bancolombia.com" }));
+    none(envelope({ name: "Pedido 472 confirmado", from: "ventas@tienda.com" }));
+  });
+
   it("nombres en ruso, ucraniano y griego", () => {
     none(envelope({ name: "Анна Павлова", from: "anna@yandex.ru" }));
     none(envelope({ name: "Олександр Шевченко", from: "o.shevchenko@ukr.net" }));

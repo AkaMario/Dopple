@@ -60,7 +60,9 @@ export function findBrandMentions(tokens: readonly Token[], brands: readonly Bra
       let matched: Token[] | undefined;
       const window = tokens.slice(i, i + kw.keys.length);
       if (window.length === kw.keys.length && window.every((t, j) => t.keys.includes(kw.keys[j]!))) matched = window;
-      else if (kw.keys.length > 1 && tokens[i]!.keys.includes(kw.keys.join(""))) matched = [tokens[i]!];
+      // Pegada en una sola palabra («mercadolibre»), salvo si son solo cifras:
+      // «4 72» no debe coincidir con cualquier «472» (un pedido, una calle).
+      else if (kw.keys.length > 1 && !/^[\d ]+$/.test(kw.plain.join(" ")) && tokens[i]!.keys.includes(kw.keys.join(""))) matched = [tokens[i]!];
       if (!matched) continue;
 
       const plainText = matched.map((t) => t.plain).join(matched.length > 1 ? " " : "");
