@@ -21,8 +21,8 @@ arreglo.
 ## Garantías de diseño
 
 - Sin peticiones de red: todo el análisis ocurre en el navegador.
-- Permisos mínimos: `activeTab` y `storage`; el content script solo corre en
-  `https://mail.google.com/*`.
+- Permisos mínimos: `activeTab`, `storage` y `scripting`; el content script
+  y los permisos de host se limitan a Gmail, Outlook y Yahoo Mail.
 - El banner se pinta en un Shadow DOM cerrado y solo con `textContent`.
 - Sin código remoto: CSP estricta y la lista de marcas viaja en el paquete.
 - `storage.local` guarda solo preferencias y marcas agregadas por el usuario.

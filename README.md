@@ -9,11 +9,15 @@ navegador: ningún correo sale del equipo.
 
 ## Qué hace
 
-- **En Gmail web** (Chrome, Brave, Firefox): analiza cada correo que abres y,
-  si encuentra señales de suplantación, muestra un aviso sobre el mensaje con
-  el nivel de riesgo y el motivo de cada señal.
-- **En cualquier sitio**: el botón de la extensión muestra el dominio de la
-  pestaña tal como se lee en Unicode, con las letras no latinas resaltadas.
+- **En Gmail, Outlook (Hotmail y Microsoft 365) y Yahoo Mail** (Chrome, Brave,
+  Firefox): analiza cada correo que abres y, si encuentra señales de
+  suplantación, muestra un aviso sobre el mensaje con el nivel de riesgo y el
+  motivo de cada señal.
+- **Indicador en el ícono**: «✓» verde si el correo abierto está bien, «!»
+  ámbar si conviene revisarlo y «!» rojo si es una posible suplantación. Al
+  pulsar el ícono se ve el remitente con las letras no latinas resaltadas.
+- **En cualquier otro sitio**: el botón de la extensión muestra el dominio de
+  la pestaña tal como se lee en Unicode, con las letras no latinas resaltadas.
 - **Opciones**: activar o desactivar el análisis, idioma (español o inglés) y
   marcas propias para vigilar (tu empresa, tu universidad…).
 
@@ -48,8 +52,10 @@ corpus es sintético: ver [ADR 0003](docs/decisions/0003-corpus-y-metricas.md).
 
 ## Privacidad
 
-- Ninguna petición de red. Permisos: `activeTab` y `storage`; el content
-  script solo corre en `https://mail.google.com/*`.
+- Ninguna petición de red. Permisos: `activeTab`, `storage` y `scripting`,
+  y acceso solo a los hosts de Gmail, Outlook y Yahoo Mail (no a todos los
+  sitios). `scripting` sirve para activar Doppel en las pestañas de correo que
+  ya estaban abiertas al instalarla.
 - El aviso se pinta en un Shadow DOM cerrado y solo con `textContent`.
 - `storage.local` guarda solo preferencias y marcas agregadas por ti.
 
@@ -58,7 +64,7 @@ corpus es sintético: ver [ADR 0003](docs/decisions/0003-corpus-y-metricas.md).
 ```
 packages/
   core/        motor de detección: función pura, sin dependencias de runtime
-  extension/   extensión Manifest V3 (WXT): adaptador de Gmail, banner, popup, opciones
+  extension/   extensión Manifest V3 (WXT): adaptadores de Gmail, Outlook y Yahoo, banner, indicador, popup, opciones
 tools/eval/    generador del corpus y script de métricas
 corpus/        300 correos .eml etiquetados
 docs/          modelo de amenazas y ADRs
@@ -98,7 +104,8 @@ Unicode 17 se regeneran con `pnpm --filter @doppel/core gen:unicode`.
 
 Ver [docs/modelo-de-amenazas.md](docs/modelo-de-amenazas.md). En resumen: no
 detecta typosquatting solo con letras latinas (`bancolombla.com`), no verifica
-SPF/DKIM/DMARC por su cuenta, y en Gmail no lee `Authentication-Results`.
+SPF/DKIM/DMARC por su cuenta, y en el correo web no lee `Authentication-Results`.
+Los adaptadores de Outlook y Yahoo están probados solo con páginas sintéticas.
 
 ## Seguridad
 

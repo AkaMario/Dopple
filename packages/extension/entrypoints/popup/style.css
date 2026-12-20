@@ -23,3 +23,7 @@ li { margin-bottom: 6px; }
 li.legend { list-style: none; margin-left: -18px; font-size: 12px; opacity: 0.7; }
 .foot { margin: 12px 0 0; font-size: 11px; opacity: 0.6; }
 .link { font: inherit; background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; }
+.context { margin: 6px 0 0; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; opacity: .65; }
+.level { margin-top: 2px; }
+.sender { margin: -6px 0 10px; font: 13px/1.4 ui-monospace, monospace; word-break: break-all; }
+.sender mark { background: var(--bad); color: #fff; border-radius: 2px; padding: 0 1px; }

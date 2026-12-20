@@ -1,15 +1,16 @@
-// Todos los selectores del DOM de Gmail viven aquí. Si Gmail cambia su HTML,
-// este es el único archivo que debería tocarse (y los fixtures de las pruebas).
+// Selectores del DOM de Gmail. Si Gmail cambia su HTML, este es el único
+// archivo que debería tocarse (y los fixtures de las pruebas).
 
 export const GMAIL = {
   /** Un mensaje expandido dentro de una conversación. */
-  message: "div.adn",
-  /** Cabecera del mensaje; el remitente es el primer span con atributo email. */
+  message: "div.adn, div[data-message-id]",
+  /** Cabecera del mensaje. */
   header: ".gE, h3.iw",
-  sender: "span.gD[email]",
-  /** Cuerpo del mensaje. */
-  body: "div.a3s",
-  /** Tabla de detalles que aparece al pulsar «Mostrar detalles». */
+  /** Remitente: span.gD con atributo email; de respaldo, cualquier elemento con email. */
+  sender: "span.gD[email], [email]",
+  /** Cuerpo del mensaje, en orden de preferencia. */
+  body: ["div.a3s", "div.ii.gt"],
+  /** Tabla que aparece al pulsar «Mostrar detalles». */
   detailsRow: "table.ajA tr",
   detailsLabel: "td.gG",
   detailsAddress: "[email]",

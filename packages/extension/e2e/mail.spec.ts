@@ -2,13 +2,33 @@ import { expect, gmailFixture, test } from "./fixtures.ts";
 
 const GMAIL = "https://mail.google.com/mail/u/0/#inbox/FMfcgz";
 
-async function openGmail(context: import("@playwright/test").BrowserContext, html: string) {
-  await context.route("https://mail.google.com/mail/**", (route) =>
-    route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: html }),
-  );
+type Ctx = import("@playwright/test").BrowserContext;
+// Dentro de page.evaluate corre en una página de la extensión, donde existe chrome.*.
+declare const chrome: typeof browser;
+
+async function openMail(context: Ctx, url: string, html: string) {
+  const u = new URL(url);
+  await context.route(`${u.origin}/**`, (route) => route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: html }));
   const page = await context.newPage();
-  await page.goto(GMAIL);
+  await page.goto(url);
   return page;
+}
+
+const openGmail = (context: Ctx, html: string) => openMail(context, GMAIL, html);
+
+/** Texto y color del indicador del ícono en la pestaña con esa URL, leídos desde una página de la extensión. */
+async function badgeFor(context: Ctx, extensionId: string, urlPattern: string) {
+  const ext = await context.newPage();
+  await ext.goto(`chrome-extension://${extensionId}/options.html`);
+  const badge = await ext.evaluate(async (pattern) => {
+    const [tab] = await chrome.tabs.query({ url: pattern });
+    if (!tab?.id) return null;
+    const text = await chrome.action.getBadgeText({ tabId: tab.id });
+    const color = await chrome.action.getBadgeBackgroundColor({ tabId: tab.id });
+    return { text, color };
+  }, urlPattern);
+  await ext.close();
+  return badge;
 }
 
 test("marca un correo con homóglifo en el remitente", async ({ context }) => {
@@ -83,4 +103,26 @@ test("Doppel no hace peticiones de red", async ({ context }) => {
   await expect(page.locator("[data-doppel-banner]")).toHaveCount(1);
   // Las únicas peticiones externas posibles serían imágenes del propio correo.
   expect(requests.filter((u) => !u.includes("bancolombia.com/logo.png"))).toEqual([]);
+});
+
+test("indicador del ícono: ✓ verde en un correo legítimo y ! rojo en uno sospechoso", async ({ context, extensionId }) => {
+  const legit = await openGmail(context, gmailFixture("gmail-legit.html"));
+  await legit.waitForTimeout(800);
+  await expect.poll(() => badgeFor(context, extensionId, "https://mail.google.com/*")).toEqual({ text: "✓", color: [30, 142, 62, 255] });
+  await legit.close();
+
+  await context.unrouteAll();
+  const bad = await openGmail(context, gmailFixture("gmail-homoglyph.html"));
+  await expect(bad.locator("[data-doppel-banner]")).toHaveCount(1);
+  await expect.poll(() => badgeFor(context, extensionId, "https://mail.google.com/*")).toEqual({ text: "!", color: [217, 48, 37, 255] });
+});
+
+test("Outlook: aviso dentro del correo", async ({ context }) => {
+  const page = await openMail(context, "https://outlook.live.com/mail/0/inbox/id/AQMk", gmailFixture("outlook-homoglyph.html"));
+  await expect(page.locator("[data-doppel-banner]")).toHaveAttribute("data-doppel-level", "danger");
+});
+
+test("Yahoo Mail: aviso dentro del correo", async ({ context }) => {
+  const page = await openMail(context, "https://mail.yahoo.com/d/folders/1/messages/1", gmailFixture("yahoo-brand.html"));
+  await expect(page.locator("[data-doppel-banner]")).toHaveAttribute("data-doppel-level", "danger");
 });

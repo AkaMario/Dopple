@@ -1,4 +1,5 @@
 import { defineConfig } from "wxt";
+import { MAIL_MATCHES } from "./adapters/hosts.ts";
 
 export default defineConfig({
   manifestVersion: 3,
@@ -15,9 +16,12 @@ export default defineConfig({
     description: "__MSG_extDescription__",
     default_locale: "es",
     // activeTab: la URL de la pestaña solo cuando el usuario abre el popup.
-    // storage: preferencias. El content script solo corre en mail.google.com.
+    // storage: preferencias y el estado del correo abierto por pestaña.
+    // scripting + host_permissions de los correos web: inyectar Doppel en las
+    // pestañas de correo que ya estaban abiertas al instalar.
     // Sin <all_urls>, sin tabs, sin webRequest.
-    permissions: ["activeTab", "storage"],
+    permissions: ["activeTab", "storage", "scripting"],
+    host_permissions: MAIL_MATCHES,
     content_security_policy: {
       extension_pages: "script-src 'self'; object-src 'none'; base-uri 'none'",
     },

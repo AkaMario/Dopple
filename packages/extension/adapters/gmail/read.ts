@@ -1,56 +1,56 @@
-// Adaptador de Gmail: lee un mensaje abierto del DOM y produce un EmailEnvelope.
-// Solo lectura; no modifica la página.
+// Adaptador de Gmail: lee los mensajes abiertos del DOM y produce un
+// EmailEnvelope por mensaje. Solo lectura; no modifica la página.
 
-import type { EmailEnvelope, EmailLink } from "@doppel/core";
+import { findSenderHeuristic, readLinks } from "../common.ts";
+import { GMAIL_MATCHES } from "../hosts.ts";
+import type { MailAdapter, OpenMessage } from "../types.ts";
 import { GMAIL, REPLY_TO_LABEL } from "./selectors.ts";
 
-export interface GmailMessage {
-  element: HTMLElement;
-  /** Contenedor del cuerpo, donde se monta el banner. */
-  body: HTMLElement;
-  envelope: EmailEnvelope;
-}
-
-const MAX_LINKS = 200;
+export type GmailMessage = OpenMessage;
 
 /** Mensajes abiertos (expandidos) en la vista actual. */
-export function readOpenMessages(root: ParentNode): GmailMessage[] {
-  const out: GmailMessage[] = [];
+export function readOpenMessages(root: ParentNode): OpenMessage[] {
+  const out: OpenMessage[] = [];
+  const seen = new Set<HTMLElement>();
   for (const el of root.querySelectorAll<HTMLElement>(GMAIL.message)) {
+    // div.adn y [data-message-id] pueden ser el mismo nodo o estar anidados.
+    if ([...seen].some((s) => s.contains(el) || el.contains(s))) continue;
     const msg = readMessage(el);
-    if (msg) out.push(msg);
+    if (msg) {
+      out.push(msg);
+      seen.add(el);
+    }
   }
   return out;
 }
 
-export function readMessage(el: HTMLElement): GmailMessage | undefined {
-  const body = el.querySelector<HTMLElement>(GMAIL.body);
-  const sender = findSender(el);
-  if (!body || !sender) return undefined;
-
-  const address = sender.getAttribute("email") ?? "";
-  // El atributo name es lo que Gmail muestra; el texto visible es el respaldo.
-  const displayName = sender.getAttribute("name") ?? sender.textContent ?? "";
+export function readMessage(el: HTMLElement): OpenMessage | undefined {
+  const body = GMAIL.body.map((sel) => el.querySelector<HTMLElement>(sel)).find((b) => b !== null);
+  if (!body) return undefined;
+  const sender = findSender(el, body);
+  if (!sender) return undefined;
   const replyTo = readReplyTo(el);
-
   return {
     element: el,
     body,
     envelope: {
       version: 1,
-      from: { displayName: displayName.trim(), address: address.trim() },
+      from: sender,
       ...(replyTo.length ? { replyTo } : {}),
       links: readLinks(body),
     },
   };
 }
 
-function findSender(el: HTMLElement): HTMLElement | null {
+function findSender(el: HTMLElement, body: HTMLElement): { displayName: string; address: string } | undefined {
   for (const header of el.querySelectorAll<HTMLElement>(GMAIL.header)) {
     const s = header.querySelector<HTMLElement>(GMAIL.sender);
-    if (s) return s;
+    if (s) {
+      // El atributo name es lo que Gmail muestra; el texto visible es el respaldo.
+      return { displayName: (s.getAttribute("name") ?? s.textContent ?? "").trim(), address: (s.getAttribute("email") ?? "").trim() };
+    }
   }
-  return el.querySelector<HTMLElement>(GMAIL.sender);
+  return findSenderHeuristic(el, body);
 }
 
 function readReplyTo(el: HTMLElement): string[] {
@@ -66,16 +66,9 @@ function readReplyTo(el: HTMLElement): string[] {
   return out;
 }
 
-function readLinks(body: HTMLElement): EmailLink[] {
-  const links: EmailLink[] = [];
-  for (const a of body.querySelectorAll<HTMLAnchorElement>("a[href]")) {
-    if (a.closest("[data-doppel-banner]")) continue;
-    const href = a.getAttribute("href") ?? "";
-    if (!/^https?:/i.test(href)) continue;
-    // El texto visible incluye el de las imágenes (alt), que también engaña.
-    const text = (a.textContent ?? "").trim() || [...a.querySelectorAll("img[alt]")].map((i) => i.getAttribute("alt")).join(" ").trim();
-    links.push({ text, href });
-    if (links.length >= MAX_LINKS) break;
-  }
-  return links;
-}
+export const gmailAdapter: MailAdapter = {
+  id: "gmail",
+  name: "Gmail",
+  matches: GMAIL_MATCHES,
+  readOpenMessages,
+};

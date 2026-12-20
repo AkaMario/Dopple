@@ -19,8 +19,10 @@ export const test = base.extend<{ context: BrowserContext; extensionId: string }
       headless: true,
       args: [`--disable-extensions-except=${extensionPath}`, `--load-extension=${extensionPath}`],
     });
-    // Gmail nunca se contacta: cada petición a mail.google.com se responde con un fixture.
-    await context.route("https://mail.google.com/**", (route) => route.fulfill({ status: 404, body: "" }));
+    // Ningún correo web real se contacta: lo que no responda un fixture recibe un 404.
+    for (const origin of ["https://mail.google.com", "https://outlook.live.com", "https://mail.yahoo.com"]) {
+      await context.route(`${origin}/**`, (route) => route.fulfill({ status: 404, body: "" }));
+    }
     await use(context);
     await context.close();
   },
