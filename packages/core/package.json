@@ -1,0 +1,21 @@
+{
+  "name": "@doppel/core",
+  "version": "0.1.0",
+  "description": "Motor de detección de homóglifos de Doppel: función pura, sin dependencias del navegador.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "gen:unicode": "node scripts/gen-unicode.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "fast-check": "^5.0.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,71 @@
+// Explicaciones legibles de cada señal, en español e inglés.
+
+import { DEFAULT_BRANDS } from "./brands.ts";
+import type { Brand, RiskLevel, Signal } from "./types.ts";
+
+export type Lang = "es" | "en";
+
+const FIELD: Record<Lang, Record<Signal["field"], string>> = {
+  es: {
+    "display-name": "el nombre del remitente",
+    "from-domain": "el dominio del remitente",
+    "reply-to": "la dirección de respuesta",
+    "link-text": "el texto de un enlace",
+    "link-href": "el destino de un enlace",
+    "auth-results": "la autenticación del correo",
+    url: "la dirección de esta página",
+  },
+  en: {
+    "display-name": "the sender name",
+    "from-domain": "the sender domain",
+    "reply-to": "the reply-to address",
+    "link-text": "a link's text",
+    "link-href": "a link's destination",
+    "auth-results": "the email authentication",
+    url: "this page's address",
+  },
+};
+
+export const LEVEL_LABEL: Record<Lang, Record<RiskLevel, string>> = {
+  es: { none: "Sin señales de suplantación", caution: "Revisa con cuidado", danger: "Posible suplantación" },
+  en: { none: "No impersonation signals", caution: "Check carefully", danger: "Possible impersonation" },
+};
+
+export function describeSignal(s: Signal, lang: Lang = "es", brands: readonly Brand[] = DEFAULT_BRANDS): string {
+  const where = FIELD[lang][s.field];
+  const brand = brands.find((b) => b.id === s.brandId)?.name ?? s.brandId ?? "";
+  if (lang === "es") {
+    switch (s.kind) {
+      case "brand-impersonation":
+        return s.homoglyph
+          ? `«${s.evidence}» en ${where} imita a ${brand} con caracteres que solo se le parecen.`
+          : `${where[0]!.toUpperCase()}${where.slice(1)} menciona a ${brand}, pero no viene de un dominio oficial de ${brand}.`;
+      case "mixed-script":
+        return `«${s.evidence}» en ${where} mezcla alfabetos (${s.scripts?.join(" + ")}).`;
+      case "link-mismatch":
+        return `Un enlace muestra ${s.expected} pero lleva a ${s.actual}.`;
+      case "reply-to-mismatch":
+        return `Las respuestas irían a ${s.actual}, no a ${s.expected}.`;
+      case "invisible-chars":
+        return `${where[0]!.toUpperCase()}${where.slice(1)} tiene caracteres invisibles: ${s.evidence}`;
+      case "dmarc-fail":
+        return "El correo no pasó la verificación DMARC de su dominio.";
+    }
+  }
+  switch (s.kind) {
+    case "brand-impersonation":
+      return s.homoglyph
+        ? `"${s.evidence}" in ${where} imitates ${brand} with look-alike characters.`
+        : `${where[0]!.toUpperCase()}${where.slice(1)} mentions ${brand} but does not come from an official ${brand} domain.`;
+    case "mixed-script":
+      return `"${s.evidence}" in ${where} mixes alphabets (${s.scripts?.join(" + ")}).`;
+    case "link-mismatch":
+      return `A link shows ${s.expected} but goes to ${s.actual}.`;
+    case "reply-to-mismatch":
+      return `Replies would go to ${s.actual}, not ${s.expected}.`;
+    case "invisible-chars":
+      return `${where[0]!.toUpperCase()}${where.slice(1)} contains invisible characters: ${s.evidence}`;
+    case "dmarc-fail":
+      return "The email failed its domain's DMARC check.";
+  }
+}

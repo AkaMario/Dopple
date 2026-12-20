@@ -1,0 +1,42 @@
+// Divide un texto en palabras alineadas: cada palabra conserva su forma
+// original, su forma plana y su clave de comparación (skeleton).
+
+import { normalizeText } from "./normalize.ts";
+import { comparisonKey, plainForm } from "./skeleton.ts";
+
+export interface Token {
+  /** Texto original (NFKC, sin invisibles), con mayúsculas. */
+  original: string;
+  /** Minúsculas sin acentos, sin mapear homóglifos. */
+  plain: string;
+  /** Clave de comparación: lo que la palabra «parece» ser. */
+  key: string;
+}
+
+const MARK = /^\p{M}$/u;
+const WORDLIKE = /[\p{L}\p{N}]/u;
+
+/**
+ * Un carácter separa palabras si no se parece a ninguna letra ni dígito.
+ * Se decide sobre la clave, no sobre el original: «|» se parece a «l» y por
+ * eso «PayPa|» es una sola palabra.
+ */
+function isSeparator(ch: string): boolean {
+  if (MARK.test(ch)) return false;
+  return !WORDLIKE.test(comparisonKey(ch));
+}
+
+export function tokenize(text: string): Token[] {
+  const tokens: Token[] = [];
+  let current = "";
+  const flush = () => {
+    if (current) tokens.push({ original: current, plain: plainForm(current), key: comparisonKey(current) });
+    current = "";
+  };
+  for (const ch of normalizeText(text)) {
+    if (isSeparator(ch)) flush();
+    else current += ch;
+  }
+  flush();
+  return tokens;
+}
