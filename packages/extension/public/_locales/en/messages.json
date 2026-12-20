@@ -1,4 +1,4 @@
 {
   "extName": { "message": "Doppel" },
-  "extDescription": { "message": "Flags emails and sites that imitate a brand with look-alike Unicode characters. Everything is analyzed in your browser." }
+  "extDescription": { "message": "Warns when an email or site may be imitating a brand, for example with look-alike Unicode characters. Everything is analyzed in your browser." }
 }

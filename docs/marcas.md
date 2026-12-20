@@ -5,8 +5,13 @@ desde los que envía correos. El dominio y todos sus subdominios cuentan como
 oficiales. Un dominio que falte produce falsos positivos; uno de más abre la
 puerta a la suplantación. Por eso cada dominio lleva su fuente.
 
+La lista es una recopilación hecha con evidencia pública. No la publican ni la
+avalan las marcas, puede estar incompleta y no certifica nada: por eso, cuando
+un remitente no está en ella, los avisos dicen que **no pudimos confirmar** que
+el dominio sea de la marca y que podría ser legítimo, nunca que es falso.
+
 Si recibes un correo legítimo marcado como sospechoso, el aviso tiene el botón
-«Confiar en este dominio» (se guarda solo en tu navegador). Para que el arreglo
+«Lo reconozco: confiar en este dominio» (se guarda solo en tu navegador). Para que el arreglo
 llegue a todos, abre un issue con el dominio del remitente y el resultado de
 DMARC del correo (Gmail: «Mostrar original»).
 

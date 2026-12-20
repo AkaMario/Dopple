@@ -84,7 +84,7 @@ describe("aviso: confiar en un dominio", () => {
     const host = createBanner(v, { lang: "es", brands: DEFAULT_BRANDS, sender: legitSender, onTrust: (b, d) => (trusted = [b, d]), shadowMode: "open" })!;
     document.body.append(host);
     const root = host.shadowRoot!;
-    expect(root.textContent).toContain("Dominios oficiales de Bancolombia");
+    expect(root.textContent).toContain("Dominios que conocemos de Bancolombia");
     const trust = [...root.querySelectorAll("button")].find((b) => b.textContent?.includes("confiar en otrodominio.com"))!;
     trust.click();
     expect(trusted).toBeUndefined();

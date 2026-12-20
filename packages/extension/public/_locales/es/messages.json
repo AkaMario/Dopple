@@ -1,4 +1,4 @@
 {
   "extName": { "message": "Doppel" },
-  "extDescription": { "message": "Detecta correos y sitios que imitan a una marca con caracteres Unicode de apariencia idéntica. Todo se analiza en tu navegador." }
+  "extDescription": { "message": "Avisa cuando un correo o sitio podría estar imitando a una marca, por ejemplo con caracteres Unicode de apariencia idéntica. Todo se analiza en tu navegador." }
 }

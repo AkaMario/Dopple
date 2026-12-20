@@ -2,9 +2,10 @@
 
 # Doppel
 
-Extensión de navegador open source que marca los correos y sitios que imitan a
-una marca con caracteres Unicode de apariencia idéntica (homóglifos), como una
-«а» cirílica en lugar de una «a» latina. Todo el análisis ocurre en el
+Extensión de navegador open source que avisa cuando un correo o sitio
+**podría** estar imitando a una marca, por ejemplo con caracteres Unicode de
+apariencia idéntica (homóglifos), como una «а» cirílica en lugar de una «a»
+latina. Todo el análisis ocurre en el
 navegador: ningún correo sale del equipo.
 
 ![Banner de Doppel sobre un correo de «Bаncolombia» con «а» cirílica](docs/img/banner-gmail.png)
@@ -24,7 +25,7 @@ navegador: ningún correo sale del equipo.
 - **Opciones**: activar o desactivar el análisis, idioma (español o inglés),
   marcas propias para vigilar (tu empresa, tu universidad…) y los dominios en
   los que confías.
-- **«Es legítimo»**: si un correo real de una marca sale marcado, el aviso
+- **«Lo reconozco»**: si un correo real de una marca sale marcado, el aviso
   permite confiar en el dominio del remitente (con confirmación, nunca para
   Gmail, Outlook u otro correo gratuito, ni si la marca lleva homóglifos). La
   lista de dominios de cada marca y su fuente está en [docs/marcas.md](docs/marcas.md).
@@ -122,6 +123,17 @@ La lista de marcas está en `packages/core/src/data/brands.json`; para buscar y
 probar dominios de envío nuevos, `pnpm --filter @doppel/brands discover` (ver
 [docs/marcas.md](docs/marcas.md)). Las tablas de
 Unicode 17 se regeneran con `pnpm --filter @doppel/core gen:unicode`.
+
+## Alcance de los avisos
+
+Los avisos de Doppel son **estimaciones automáticas y orientativas**. Doppel
+no afirma que un remitente o un dominio sea falso, ni certifica que sea
+legítimo: indica que no pudo confirmar que el dominio pertenezca a la marca y
+qué señales lo hacen sospechoso, para que la persona lo verifique por los
+canales oficiales de la marca. La lista de dominios conocidos se arma con
+evidencia pública (ver [docs/marcas.md](docs/marcas.md)) y puede estar
+incompleta. Los nombres de las marcas pertenecen a sus dueños; Doppel no está
+afiliado a ninguna de ellas ni cuenta con su aval.
 
 ## Límites conocidos
 
