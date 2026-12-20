@@ -12,10 +12,11 @@ ya estaban abiertas al instalar la extensión: había que recargar Gmail.
 ## Decisión
 
 - El content script informa al service worker el veredicto más grave de los
-  correos abiertos en la pestaña. El service worker pinta el indicador del
-  ícono de esa pestaña: «✓» verde si no hay señales, «!» ámbar en «Revisa con
-  cuidado», «!» rojo en «Posible suplantación», y nada si no hay un correo
-  abierto. El estado se guarda en `storage.session` (en memoria, se borra al
+  correos abiertos en la pestaña. El service worker cambia el ícono de esa
+  pestaña: el logo es una esfera con su «doble» detrás, y la esfera se pinta
+  verde si no hay señales, ámbar en «Revisa con cuidado», roja en «Posible
+  suplantación» y azul (el color de la marca) si no hay un correo abierto. Los
+  PNG salen de `packages/extension/scripts/icon-svg.mjs` con `pnpm gen:icons`. El estado se guarda en `storage.session` (en memoria, se borra al
   cerrar el navegador) para que el popup muestre el detalle.
 - Al instalar o actualizar, el service worker inyecta el content script en
   las pestañas de correo ya abiertas. Eso exige `scripting` y

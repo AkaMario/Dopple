@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo/doppel-logo.svg" alt="Doppel" width="315"></p>
+
 # Doppel
 
 Extensión de navegador open source que marca los correos y sitios que imitan a
@@ -13,8 +15,9 @@ navegador: ningún correo sale del equipo.
   Firefox): analiza cada correo que abres y, si encuentra señales de
   suplantación, muestra un aviso sobre el mensaje con el nivel de riesgo y el
   motivo de cada señal.
-- **Indicador en el ícono**: «✓» verde si el correo abierto está bien, «!»
-  ámbar si conviene revisarlo y «!» rojo si es una posible suplantación. Al
+- **Indicador en el ícono**: la esfera del logo cambia de color según el
+  correo abierto: verde si está bien, ámbar si conviene revisarlo y roja si
+  es una posible suplantación (azul cuando no hay un correo abierto). Al
   pulsar el ícono se ve el remitente con las letras no latinas resaltadas.
 - **En cualquier otro sitio**: el botón de la extensión muestra el dominio de
   la pestaña tal como se lee en Unicode, con las letras no latinas resaltadas.

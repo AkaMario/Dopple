@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="128" viewBox="0 0 420 128">
+  <g>
+  <defs>
+    <radialGradient id="g-neutral" cx="38%" cy="32%" r="70%">
+      <stop offset="0" stop-color="#a5b4fc"/>
+      <stop offset="0.45" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#312e81"/>
+    </radialGradient>
+  </defs>
+  <circle cx="44" cy="46" r="34" fill="none" stroke="#64748b" stroke-width="9" stroke-opacity="0.9"/>
+  <circle cx="76" cy="76" r="46" fill="url(#g-neutral)"/>
+  <ellipse cx="62" cy="58" rx="15" ry="10" fill="#fff" fill-opacity="0.45" transform="rotate(-35 62 58)"/>
+</g>
+  <text x="140" y="88" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="68" font-weight="700" fill="#4f46e5" letter-spacing="-1">Doppel</text>
+</svg>

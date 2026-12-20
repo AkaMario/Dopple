@@ -16,16 +16,14 @@ async function openMail(context: Ctx, url: string, html: string) {
 
 const openGmail = (context: Ctx, html: string) => openMail(context, GMAIL, html);
 
-/** Texto y color del indicador del ícono en la pestaña con esa URL, leídos desde una página de la extensión. */
+/** Título del ícono en la pestaña con esa URL (cambia junto con el color de la esfera). */
 async function badgeFor(context: Ctx, extensionId: string, urlPattern: string) {
   const ext = await context.newPage();
   await ext.goto(`chrome-extension://${extensionId}/options.html`);
   const badge = await ext.evaluate(async (pattern) => {
     const [tab] = await chrome.tabs.query({ url: pattern });
     if (!tab?.id) return null;
-    const text = await chrome.action.getBadgeText({ tabId: tab.id });
-    const color = await chrome.action.getBadgeBackgroundColor({ tabId: tab.id });
-    return { text, color };
+    return chrome.action.getTitle({ tabId: tab.id });
   }, urlPattern);
   await ext.close();
   return badge;
@@ -105,16 +103,16 @@ test("Doppel no hace peticiones de red", async ({ context }) => {
   expect(requests.filter((u) => !u.includes("bancolombia.com/logo.png"))).toEqual([]);
 });
 
-test("indicador del ícono: ✓ verde en un correo legítimo y ! rojo en uno sospechoso", async ({ context, extensionId }) => {
+test("ícono: esfera verde en un correo legítimo y roja en uno sospechoso", async ({ context, extensionId }) => {
   const legit = await openGmail(context, gmailFixture("gmail-legit.html"));
   await legit.waitForTimeout(800);
-  await expect.poll(() => badgeFor(context, extensionId, "https://mail.google.com/*")).toEqual({ text: "✓", color: [30, 142, 62, 255] });
+  await expect.poll(() => badgeFor(context, extensionId, "https://mail.google.com/*")).toMatch(/no tiene señales|no impersonation/i);
   await legit.close();
 
   await context.unrouteAll();
   const bad = await openGmail(context, gmailFixture("gmail-homoglyph.html"));
   await expect(bad.locator("[data-doppel-banner]")).toHaveCount(1);
-  await expect.poll(() => badgeFor(context, extensionId, "https://mail.google.com/*")).toEqual({ text: "!", color: [217, 48, 37, 255] });
+  await expect.poll(() => badgeFor(context, extensionId, "https://mail.google.com/*")).toMatch(/posible suplantación|possible impersonation/i);
 });
 
 test("Outlook: aviso dentro del correo", async ({ context }) => {
