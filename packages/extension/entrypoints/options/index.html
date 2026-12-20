@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Doppel</title>
+    <link rel="stylesheet" href="./style.css" />
+    <meta name="manifest.open_in_tab" content="true" />
+  </head>
+  <body>
+    <main>
+      <h1 id="title"></h1>
+
+      <section>
+        <label class="row"><input type="checkbox" id="enabled" /> <span id="enabled-label"></span></label>
+        <label class="row">
+          <span id="lang-label"></span>
+          <select id="lang">
+            <option value="auto" id="lang-auto"></option>
+            <option value="es">Español</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+      </section>
+
+      <section>
+        <h2 id="brands-title"></h2>
+        <p id="brands-help" class="help"></p>
+
+        <h3 id="custom-title"></h3>
+        <p id="no-brands" class="help"></p>
+        <ul id="custom-list" class="brands"></ul>
+
+        <form id="add-form" novalidate>
+          <label><span id="name-label"></span><input id="name" maxlength="64" autocomplete="off" /></label>
+          <label><span id="keywords-label"></span><input id="keywords" maxlength="200" autocomplete="off" /></label>
+          <label><span id="domains-label"></span><input id="domains" maxlength="400" autocomplete="off" placeholder="miempresa.com, miempresa.com.co" /></label>
+          <p id="error" class="error" role="alert"></p>
+          <button type="submit" id="add"></button>
+        </form>
+
+        <h3 id="builtin-title"></h3>
+        <ul id="builtin-list" class="brands"></ul>
+      </section>
+
+      <p id="status" class="status" role="status"></p>
+      <p id="privacy" class="help"></p>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

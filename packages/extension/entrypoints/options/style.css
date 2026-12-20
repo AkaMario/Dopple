@@ -1,0 +1,17 @@
+:root { color-scheme: light dark; font: 15px/1.5 system-ui, sans-serif; }
+body { margin: 0; }
+main { max-width: 640px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 22px; margin: 0 0 16px; }
+h2 { font-size: 17px; margin: 28px 0 4px; }
+h3 { font-size: 14px; margin: 20px 0 6px; text-transform: uppercase; letter-spacing: .04em; opacity: .7; }
+.row { display: flex; gap: 10px; align-items: center; margin: 10px 0; }
+.help { opacity: .75; margin: 4px 0; }
+.brands { list-style: none; padding: 0; margin: 0; }
+.brands li { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
+.brands .domains { flex: 1; font-size: 13px; opacity: .7; word-break: break-all; }
+form { display: grid; gap: 10px; margin: 14px 0; padding: 14px; border-radius: 8px; background: color-mix(in srgb, currentColor 5%, transparent); }
+form label { display: grid; gap: 4px; font-size: 13px; }
+input, select, button { font: inherit; padding: 6px 8px; border-radius: 6px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+button { cursor: pointer; justify-self: start; }
+.error { color: #b3261e; margin: 0; min-height: 1em; }
+.status { min-height: 1.5em; color: #1f7a4d; }
