@@ -21,8 +21,13 @@ navegador: ningún correo sale del equipo.
   pulsar el ícono se ve el remitente con las letras no latinas resaltadas.
 - **En cualquier otro sitio**: el botón de la extensión muestra el dominio de
   la pestaña tal como se lee en Unicode, con las letras no latinas resaltadas.
-- **Opciones**: activar o desactivar el análisis, idioma (español o inglés) y
-  marcas propias para vigilar (tu empresa, tu universidad…).
+- **Opciones**: activar o desactivar el análisis, idioma (español o inglés),
+  marcas propias para vigilar (tu empresa, tu universidad…) y los dominios en
+  los que confías.
+- **«Es legítimo»**: si un correo real de una marca sale marcado, el aviso
+  permite confiar en el dominio del remitente (con confirmación, nunca para
+  Gmail, Outlook u otro correo gratuito, ni si la marca lleva homóglifos). La
+  lista de dominios de cada marca y su fuente está en [docs/marcas.md](docs/marcas.md).
 
 Doppel no detecta «contiene cirílico»: compara el *skeleton* de UTS #39 de
 cada nombre, dominio y enlace contra una lista de marcas de Latinoamérica, así

@@ -28,3 +28,5 @@ li.legend { list-style: none; margin-left: -18px; font-size: 12px; opacity: 0.7;
 .sender { margin: -6px 0 10px; font: 13px/1.4 ui-monospace, monospace; word-break: break-all; }
 .sender mark { background: var(--bad); color: #fff; border-radius: 2px; padding: 0 1px; }
 h1 { display: flex; align-items: center; gap: 6px; } .logo { display: block; }
+.advice { margin: -6px 0 10px; font-size: 13px; }
+.official { margin: -4px 0 10px; font-size: 12px; opacity: .75; word-break: break-word; }

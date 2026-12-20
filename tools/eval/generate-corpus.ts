@@ -78,7 +78,7 @@ function toEml(m: Mail): string {
 // ------------------------------------------------------------------- datos
 
 const BRANDS = [
-  { name: ["Bancolombia", "Notificaciones Bancolombia", "Grupo Bancolombia"], from: ["alertasynotificaciones@notificacionesbancolombia.bancolombia.com", "servicio@bancolombia.com"], site: "https://www.bancolombia.com", shown: "www.bancolombia.com" },
+  { name: ["Bancolombia", "Notificaciones Bancolombia", "Grupo Bancolombia"], from: ["alertasynotificaciones@ayn.notificacionesbancolombia.com", "servicio@bancolombia.com", "tusinformes@tubienestarfinanciero.infobancolombia.com", "alertasynotificaciones@an.notificacionesbancolombia.com.co"], site: "https://www.bancolombia.com", shown: "www.bancolombia.com" },
   { name: ["Nequi"], from: ["notificaciones@nequi.com.co", "hola@nequi.com.co"], site: "https://www.nequi.com.co", shown: "nequi.com.co" },
   { name: ["Davivienda", "Banco Davivienda"], from: ["bancadavivienda@davivienda.com", "info@email.davivienda.com"], site: "https://www.davivienda.com", shown: "www.davivienda.com" },
   { name: ["BBVA", "BBVA Colombia", "BBVA México"], from: ["bbvanet@bbva.com.co", "notificaciones@bbva.mx"], site: "https://www.bbva.com.co", shown: "www.bbva.com.co" },

@@ -105,6 +105,16 @@ async function main() {
       $("level").textContent = t.mailNone;
     } else {
       renderVerdict(status.verdict, lang, brands);
+      if (status.verdict.level !== "none") {
+        $("advice").textContent = status.verdict.level === "danger" ? t.adviceDanger : t.adviceCaution;
+        $("advice").hidden = false;
+      }
+      const imp = status.verdict.signals.find((x) => x.kind === "brand-impersonation");
+      const brand = brands.find((b) => b.id === imp?.brandId);
+      if (brand) {
+        $("official").textContent = `${t.officialDomains(brand.name)} ${brand.domains.join(", ")}`;
+        $("official").hidden = false;
+      }
       if (status.sender) {
         const el = $("sender");
         el.hidden = false;

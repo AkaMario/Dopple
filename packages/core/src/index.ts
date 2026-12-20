@@ -3,7 +3,7 @@ export type { AnalyzeOptions } from "./analyze.ts";
 export { DEFAULT_BRANDS, findBrandMentions } from "./brands.ts";
 export { describeSignal, LEVEL_LABEL } from "./describe.ts";
 export type { Lang } from "./describe.ts";
-export { baseDomain, hostFromAddress, hostFromUrl } from "./domain.ts";
+export { baseDomain, hostFromAddress, hostFromUrl, isFreeMailDomain } from "./domain.ts";
 export { countSuspiciousInvisible, normalizeText } from "./normalize.ts";
 export { decodePunycode, domainToUnicode } from "./punycode.ts";
 export { isSuspiciousMix, scriptOf, scriptsIn } from "./scripts.ts";

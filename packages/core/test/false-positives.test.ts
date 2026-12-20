@@ -15,6 +15,27 @@ describe("sin falsos positivos", () => {
     none(envelope({ name: "Google", from: "no-reply@accounts.google.com" }));
   });
 
+  it("correo real de Bancolombia desde infobancolombia.com (falso positivo reportado)", () => {
+    none(
+      envelope({
+        name: "Bancolombia",
+        from: "tusinformes@tubienestarfinanciero.infobancolombia.com",
+        replyTo: ["tusinformes@tubienestarfinanciero.infobancolombia.com"],
+        auth: "mx.google.com; dkim=pass; spf=pass; dmarc=pass (p=REJECT sp=REJECT dis=NONE)",
+        links: [
+          ["Conoce más", "https://www.bancolombia.com/centro-de-ayuda/canales/app-bancolombia/administrar-finanzas"],
+          ["Logo Bancolombia", "https://www.bancolombia.com/personas"],
+          ["¿Quieres cancelar tu suscripción?", "https://mailbancolombia.paradoc.com.co/ParadocWebVersionApp/MailSend/Unsuscribe/x"],
+          ["Logo Facebook", "https://www.facebook.com/bancolombia/"],
+          ["Logo X", "https://twitter.com/Bancolombia"],
+          ["Logo Whatsapp", "https://api.whatsapp.com/send/?phone=573013536788"],
+        ],
+      }),
+    );
+    none(envelope({ name: "Bancolombia", from: "alertasynotificaciones@ayn.notificacionesbancolombia.com" }));
+    none(envelope({ name: "Bancolombia", from: "alertasynotificaciones@an.notificacionesbancolombia.com.co" }));
+  });
+
   it("nombres en ruso, ucraniano y griego", () => {
     none(envelope({ name: "Анна Павлова", from: "anna@yandex.ru" }));
     none(envelope({ name: "Олександр Шевченко", from: "o.shevchenko@ukr.net" }));

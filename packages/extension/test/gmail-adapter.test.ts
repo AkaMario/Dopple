@@ -74,3 +74,43 @@ describe("banner", () => {
     expect(document.querySelector("img")).toBeNull();
   });
 });
+
+describe("aviso: confiar en un dominio", () => {
+  const legitSender = { displayName: "Bancolombia", address: "tusinformes@tubienestarfinanciero.otrodominio.com" };
+
+  it("pide confirmación y entrega marca y dominio base", () => {
+    const v = analyze({ version: 1, from: legitSender, links: [] });
+    let trusted: [string, string] | undefined;
+    const host = createBanner(v, { lang: "es", brands: DEFAULT_BRANDS, sender: legitSender, onTrust: (b, d) => (trusted = [b, d]), shadowMode: "open" })!;
+    document.body.append(host);
+    const root = host.shadowRoot!;
+    expect(root.textContent).toContain("Dominios oficiales de Bancolombia");
+    const trust = [...root.querySelectorAll("button")].find((b) => b.textContent?.includes("confiar en otrodominio.com"))!;
+    trust.click();
+    expect(trusted).toBeUndefined();
+    [...root.querySelectorAll("button")].find((b) => b.textContent === "Sí, confiar")!.click();
+    expect(trusted).toEqual(["bancolombia", "otrodominio.com"]);
+  });
+
+  it("no ofrece confiar si la marca está escrita con homóglifos", () => {
+    const s = { displayName: "Bаncolombia", address: "a@evil.xyz" };
+    const host = createBanner(analyze({ version: 1, from: s, links: [] }), { lang: "es", brands: DEFAULT_BRANDS, sender: s, onTrust: () => {}, shadowMode: "open" })!;
+    expect([...host.shadowRoot!.querySelectorAll("button")].some((b) => b.textContent?.includes("confiar"))).toBe(false);
+  });
+
+  it("el dominio confiado deja de generar aviso", async () => {
+    const { brandsFor, DEFAULT_SETTINGS } = await import("../lib/settings.ts");
+    const brands = brandsFor({ ...DEFAULT_SETTINGS, trusted: [{ brandId: "bancolombia", domain: "otrodominio.com" }] });
+    expect(analyze({ version: 1, from: legitSender, links: [] }, { brands }).level).toBe("none");
+  });
+});
+
+describe("aviso: correo gratuito", () => {
+  it("nunca ofrece confiar en gmail.com u outlook.com", () => {
+    for (const address of ["nequi.soporte@gmail.com", "x@outlook.com", "y@yahoo.com.co"]) {
+      const s = { displayName: "Nequi", address };
+      const host = createBanner(analyze({ version: 1, from: s, links: [] }), { lang: "es", brands: DEFAULT_BRANDS, sender: s, onTrust: () => {}, shadowMode: "open" })!;
+      expect([...host.shadowRoot!.querySelectorAll("button")].some((b) => b.textContent?.includes("confiar")), address).toBe(false);
+    }
+  });
+});

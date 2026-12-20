@@ -2,7 +2,19 @@ import type { Lang } from "@doppel/core";
 
 export const STRINGS = {
   es: {
-    bannerFoot: "Doppel analizó este correo en tu navegador. Nada salió de tu equipo.",
+    bannerFoot: "Analizado en tu navegador. Nada salió de tu equipo.",
+    adviceDanger: "No hagas clic en los enlaces ni respondas. Si tienes dudas, entra a la app o escribe tú mismo la dirección oficial.",
+    adviceCaution: "Revisa el remitente y a dónde llevan los enlaces antes de hacer clic.",
+    from: "De",
+    officialDomains: (brand: string) => `Dominios oficiales de ${brand}:`,
+    andMore: (n: number) => `y ${n} más`,
+    why: "Por qué",
+    trust: (domain: string) => `Es legítimo: confiar en ${domain}`,
+    trustConfirm: (domain: string, brand: string) => `¿Confiar en ${domain} como dominio de ${brand}? Hazlo solo si lo verificaste en la app o la web oficial. Se guarda solo en este navegador.`,
+    trustYes: "Sí, confiar",
+    cancel: "Cancelar",
+    optTrusted: "Dominios en los que confías",
+    optTrustedHelp: "Los agregaste desde un aviso con «Es legítimo». Quita uno si te equivocaste.",
     showDetails: "Ver por qué",
     hideDetails: "Ocultar detalles",
     dismiss: "Cerrar aviso",
@@ -38,7 +50,19 @@ export const STRINGS = {
     optPrivacy: "Las preferencias se guardan solo en este navegador.",
   },
   en: {
-    bannerFoot: "Doppel analyzed this email in your browser. Nothing left your device.",
+    bannerFoot: "Analyzed in your browser. Nothing left your device.",
+    adviceDanger: "Do not click its links or reply. If in doubt, open the app or type the official address yourself.",
+    adviceCaution: "Check the sender and where the links go before clicking.",
+    from: "From",
+    officialDomains: (brand: string) => `Official ${brand} domains:`,
+    andMore: (n: number) => `and ${n} more`,
+    why: "Why",
+    trust: (domain: string) => `It's legitimate: trust ${domain}`,
+    trustConfirm: (domain: string, brand: string) => `Trust ${domain} as a ${brand} domain? Only do it if you verified it in the official app or website. It is saved in this browser only.`,
+    trustYes: "Yes, trust it",
+    cancel: "Cancel",
+    optTrusted: "Domains you trust",
+    optTrustedHelp: "You added them from a warning with \"It's legitimate\". Remove one if you made a mistake.",
     showDetails: "Why?",
     hideDetails: "Hide details",
     dismiss: "Dismiss",
@@ -73,6 +97,6 @@ export const STRINGS = {
     optErrDomains: "Check the domains: enter at least one valid domain, such as mycompany.com.",
     optPrivacy: "Preferences are stored only in this browser.",
   },
-} satisfies Record<Lang, Record<string, string>>;
+} satisfies Record<Lang, Record<string, string | ((...args: never[]) => string)>>;
 
 export type Strings = (typeof STRINGS)["es"];

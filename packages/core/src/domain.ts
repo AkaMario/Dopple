@@ -63,3 +63,19 @@ export function baseDomain(host: string): string {
 export function isSameOrSubdomain(host: string, domain: string): boolean {
   return host === domain || host.endsWith("." + domain);
 }
+
+/**
+ * Proveedores de correo gratuito: cualquiera abre una cuenta ahí, así que
+ * nunca pueden ser el dominio oficial de una marca.
+ */
+const FREE_MAIL = new Set([
+  "gmail.com", "googlemail.com", "outlook.com", "hotmail.com", "live.com", "msn.com",
+  "yahoo.com", "ymail.com", "icloud.com", "me.com", "mac.com", "aol.com", "proton.me",
+  "protonmail.com", "pm.me", "gmx.com", "gmx.net", "gmx.de", "mail.com", "zoho.com",
+  "yandex.com", "yandex.ru", "mail.ru", "tutanota.com", "tuta.io", "hey.com", "fastmail.com",
+]);
+
+export function isFreeMailDomain(host: string): boolean {
+  const base = baseDomain(host);
+  return FREE_MAIL.has(base) || /^(yahoo|hotmail|outlook|live)\.[a-z.]+$/.test(base);
+}

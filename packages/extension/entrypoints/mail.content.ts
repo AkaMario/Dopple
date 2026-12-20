@@ -8,7 +8,7 @@ import { MAIL_MATCHES } from "../adapters/hosts.ts";
 import type { MailAdapter, OpenMessage } from "../adapters/types.ts";
 import type { ContentScriptContext } from "wxt/utils/content-script-context";
 import { isPing, type MailStatus } from "../lib/messages.ts";
-import { brandsFor, loadSettings, onSettingsChanged, resolveLang } from "../lib/settings.ts";
+import { brandsFor, loadSettings, onSettingsChanged, resolveLang, saveSettings } from "../lib/settings.ts";
 import { BANNER_ATTR, createBanner } from "../ui/banner.ts";
 
 interface State {
@@ -68,7 +68,12 @@ async function run(ctx: ContentScriptContext, adapter: MailAdapter) {
     state.banner = createBanner(verdict, {
       lang: resolveLang(settings.lang),
       brands,
+      sender: msg.envelope.from,
       onDismiss: () => (state.dismissed = true),
+      onTrust: (brandId, domain) => {
+        if (settings.trusted.some((x) => x.brandId === brandId && x.domain === domain)) return;
+        void saveSettings({ ...settings, trusted: [...settings.trusted, { brandId, domain }] });
+      },
     });
     if (state.banner) msg.body.before(state.banner);
     return state;

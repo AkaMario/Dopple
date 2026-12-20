@@ -56,6 +56,20 @@ function render() {
   $("no-brands").hidden = settings.customBrands.length > 0;
   text("no-brands", t.optNone);
   $("builtin-list").replaceChildren(...DEFAULT_BRANDS.map((b) => brandItem(b)));
+
+  text("trusted-title", t.optTrusted);
+  text("trusted-help", t.optTrustedHelp);
+  const trustedSection = settings.trusted.length > 0;
+  for (const id of ["trusted-title", "trusted-help", "trusted-list"]) $(id).hidden = !trustedSection;
+  const allBrands = [...DEFAULT_BRANDS, ...settings.customBrands];
+  $("trusted-list").replaceChildren(
+    ...settings.trusted.map((tr) =>
+      brandItem(
+        { id: tr.brandId, name: allBrands.find((b) => b.id === tr.brandId)?.name ?? tr.brandId, keywords: [], domains: [tr.domain] },
+        () => void update({ ...settings, trusted: settings.trusted.filter((x) => x !== tr) }),
+      ),
+    ),
+  );
 }
 
 async function update(next: Settings) {

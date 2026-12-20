@@ -1,16 +1,138 @@
 {
   "version": 1,
-  "note": "Lista inicial. Cada dominio oficial debe verificarse antes de publicar; un dominio que falte aquí produce falsos positivos para esa marca. Los dominios de correo personal (gmail.com, outlook.com, icloud.com) nunca cuentan como oficiales: cualquiera puede abrir una cuenta ahí.",
+  "note": "Dominios desde los que cada marca envía correos. Un dominio que falte aquí produce falsos positivos para esa marca; ver docs/marcas.md para la fuente de cada uno. Los dominios de correo personal (gmail.com, outlook.com, icloud.com) nunca cuentan como oficiales: cualquiera puede abrir una cuenta ahí.",
   "brands": [
-    { "id": "bancolombia", "name": "Bancolombia", "keywords": ["bancolombia", "grupo bancolombia"], "domains": ["bancolombia.com", "grupobancolombia.com"] },
-    { "id": "nequi", "name": "Nequi", "keywords": ["nequi"], "domains": ["nequi.com.co"] },
-    { "id": "davivienda", "name": "Davivienda", "keywords": ["davivienda"], "domains": ["davivienda.com"] },
-    { "id": "bbva", "name": "BBVA", "keywords": ["bbva"], "domains": ["bbva.com", "bbva.com.co", "bbva.mx", "bbva.es", "bbva.com.ar", "bbva.pe"] },
-    { "id": "dian", "name": "DIAN", "keywords": ["dian"], "domains": ["dian.gov.co"], "uppercaseOnly": true },
-    { "id": "mercadolibre", "name": "Mercado Libre", "keywords": ["mercado libre", "mercado pago"], "domains": ["mercadolibre.com", "mercadolibre.com.co", "mercadolibre.com.mx", "mercadolibre.com.ar", "mercadolibre.cl", "mercadolivre.com.br", "mercadopago.com", "mercadopago.com.co", "mercadopago.com.mx", "mercadopago.com.ar"] },
-    { "id": "paypal", "name": "PayPal", "keywords": ["paypal"], "domains": ["paypal.com", "paypal.me"] },
-    { "id": "google", "name": "Google", "keywords": ["google"], "domains": ["google.com", "google.com.co", "youtube.com", "withgoogle.com"] },
-    { "id": "microsoft", "name": "Microsoft", "keywords": ["microsoft", "office 365"], "domains": ["microsoft.com", "microsoftonline.com", "office.com", "office365.com"] },
-    { "id": "apple", "name": "Apple", "keywords": ["apple", "icloud"], "domains": ["apple.com"], "homoglyphOnly": true }
+    {
+      "id": "bancolombia",
+      "name": "Bancolombia",
+      "keywords": [
+        "bancolombia",
+        "grupo bancolombia"
+      ],
+      "domains": [
+        "bancolombia.com",
+        "bancolombia.com.co",
+        "grupobancolombia.com",
+        "notificacionesbancolombia.com",
+        "notificacionesbancolombia.com.co",
+        "infobancolombia.com"
+      ]
+    },
+    {
+      "id": "nequi",
+      "name": "Nequi",
+      "keywords": [
+        "nequi"
+      ],
+      "domains": [
+        "nequi.com.co"
+      ]
+    },
+    {
+      "id": "davivienda",
+      "name": "Davivienda",
+      "keywords": [
+        "davivienda"
+      ],
+      "domains": [
+        "davivienda.com"
+      ]
+    },
+    {
+      "id": "bbva",
+      "name": "BBVA",
+      "keywords": [
+        "bbva"
+      ],
+      "domains": [
+        "bbva.com",
+        "bbva.com.co",
+        "bbva.mx",
+        "bbva.es",
+        "bbva.com.ar",
+        "bbva.pe"
+      ]
+    },
+    {
+      "id": "dian",
+      "name": "DIAN",
+      "keywords": [
+        "dian"
+      ],
+      "domains": [
+        "dian.gov.co"
+      ],
+      "uppercaseOnly": true
+    },
+    {
+      "id": "mercadolibre",
+      "name": "Mercado Libre",
+      "keywords": [
+        "mercado libre",
+        "mercado pago"
+      ],
+      "domains": [
+        "mercadolibre.com",
+        "mercadolibre.com.co",
+        "mercadolibre.com.mx",
+        "mercadolibre.com.ar",
+        "mercadolibre.cl",
+        "mercadolivre.com.br",
+        "mercadopago.com",
+        "mercadopago.com.co",
+        "mercadopago.com.mx",
+        "mercadopago.com.ar"
+      ]
+    },
+    {
+      "id": "paypal",
+      "name": "PayPal",
+      "keywords": [
+        "paypal"
+      ],
+      "domains": [
+        "paypal.com",
+        "paypal.me"
+      ]
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "keywords": [
+        "google"
+      ],
+      "domains": [
+        "google.com",
+        "google.com.co",
+        "youtube.com",
+        "withgoogle.com"
+      ]
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "keywords": [
+        "microsoft",
+        "office 365"
+      ],
+      "domains": [
+        "microsoft.com",
+        "microsoftonline.com",
+        "office.com",
+        "office365.com"
+      ]
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "keywords": [
+        "apple",
+        "icloud"
+      ],
+      "domains": [
+        "apple.com"
+      ],
+      "homoglyphOnly": true
+    }
   ]
 }

@@ -1,17 +1,24 @@
 // Preferencias del usuario en storage.local. Nunca se guardan remitentes ni
 // contenido de correos: solo idioma, interruptor y marcas propias.
 
-import { DEFAULT_BRANDS, type Brand } from "@doppel/core";
+import { DEFAULT_BRANDS, isFreeMailDomain, type Brand } from "@doppel/core";
 
 export type LangSetting = "auto" | "es" | "en";
+
+/** Dominio que el usuario marcó como legítimo para una marca desde el aviso. */
+export interface TrustedDomain {
+  brandId: string;
+  domain: string;
+}
 
 export interface Settings {
   enabled: boolean;
   lang: LangSetting;
   customBrands: Brand[];
+  trusted: TrustedDomain[];
 }
 
-export const DEFAULT_SETTINGS: Settings = { enabled: true, lang: "auto", customBrands: [] };
+export const DEFAULT_SETTINGS: Settings = { enabled: true, lang: "auto", customBrands: [], trusted: [] };
 
 const KEY = "settings";
 
@@ -30,9 +37,14 @@ export function onSettingsChanged(cb: (s: Settings) => void): void {
   });
 }
 
-/** Marcas incluidas más las del usuario. */
+/** Marcas incluidas más las del usuario, con los dominios que el usuario marcó como confiables. */
 export function brandsFor(s: Settings): readonly Brand[] {
-  return s.customBrands.length ? [...DEFAULT_BRANDS, ...s.customBrands] : DEFAULT_BRANDS;
+  const all = s.customBrands.length ? [...DEFAULT_BRANDS, ...s.customBrands] : DEFAULT_BRANDS;
+  if (!s.trusted.length) return all;
+  return all.map((b) => {
+    const extra = s.trusted.filter((t) => t.brandId === b.id).map((t) => t.domain);
+    return extra.length ? { ...b, domains: [...b.domains, ...extra] } : b;
+  });
 }
 
 const DOMAIN = /^(?=.{3,253}$)(?:[\p{L}\p{N}](?:[\p{L}\p{N}-]{0,61}[\p{L}\p{N}])?\.)+[\p{L}]{2,63}$/u;
@@ -57,6 +69,12 @@ function sanitize(s: Partial<Settings>): Partial<Settings> {
       }))
       .filter((b) => b.keywords.length > 0)
       .slice(0, 100);
+  }
+  if (Array.isArray(s.trusted)) {
+    out.trusted = s.trusted
+      .filter((t): t is TrustedDomain => !!t && typeof t.brandId === "string" && typeof t.domain === "string" && isValidDomain(t.domain) && !isFreeMailDomain(t.domain))
+      .map((t) => ({ brandId: t.brandId.slice(0, 64), domain: t.domain.toLowerCase() }))
+      .slice(0, 200);
   }
   return out;
 }
