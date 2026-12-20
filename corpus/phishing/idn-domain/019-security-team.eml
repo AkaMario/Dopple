@@ -1,0 +1,16 @@
+From: "Security Team" <no-reply@xn--bnolombia-qxg99m.co>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Unusual sign-in activity
+Date: Mon, 04 Jan 2027 05:00:00 +0000
+Message-ID: <219.idn-domain@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: idn-domain
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>We noticed unusual activity. Verify your account to continue.</p>
+<p><a href="https://alertas-cuenta.top/login">Ingresar</a></p>
+</body></html>

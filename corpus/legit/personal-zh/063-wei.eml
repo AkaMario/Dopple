@@ -1,0 +1,16 @@
+From: =?UTF-8?B?5bygV2Vp?= <wei22@163.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?6ZmE5Lu25piv5paH5Lu244CC?=
+Date: Thu, 19 Nov 2026 17:00:00 +0000
+Message-ID: <63.personal-zh@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: personal-zh
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="zh"><body>
+<p>谢谢！</p>
+<p>附件是文件。</p>
+</body></html>

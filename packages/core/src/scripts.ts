@@ -35,9 +35,20 @@ const HIGHLY_RESTRICTIVE_SETS: readonly ReadonlySet<string>[] = [
 ];
 
 /**
+ * Scripts «Recommended» de UAX #31 (tabla 7). Los demás (cheroqui, rúnico,
+ * gótico…) son de uso limitado y no deberían aparecer junto al latino.
+ */
+const RECOMMENDED = new Set([
+  "Arabic", "Armenian", "Bengali", "Bopomofo", "Cyrillic", "Devanagari", "Ethiopic", "Georgian", "Greek",
+  "Gujarati", "Gurmukhi", "Han", "Hangul", "Hebrew", "Hiragana", "Kannada", "Katakana", "Khmer", "Lao",
+  "Latin", "Malayalam", "Myanmar", "Oriya", "Sinhala", "Tamil", "Telugu", "Thaana", "Thai", "Tibetan",
+]);
+
+/**
  * true si la palabra mezcla scripts de forma sospechosa según el nivel
  * «Moderately Restrictive» de UTS #39: se permite un solo script, las
- * combinaciones CJK habituales, o latino + otro script que no sea cirílico ni griego.
+ * combinaciones CJK habituales, o latino + otro script recomendado que no sea
+ * cirílico ni griego.
  */
 export function isSuspiciousMix(scripts: ReadonlySet<string>): boolean {
   if (scripts.size <= 1) return false;
@@ -46,7 +57,7 @@ export function isSuspiciousMix(scripts: ReadonlySet<string>): boolean {
   }
   if (scripts.size === 2 && scripts.has("Latin")) {
     const other = [...scripts].find((s) => s !== "Latin")!;
-    return other === "Cyrillic" || other === "Greek" || other === "Unknown";
+    return other === "Cyrillic" || other === "Greek" || !RECOMMENDED.has(other);
   }
   return true;
 }

@@ -1,0 +1,18 @@
+From: "Booking.com" <noreply@booking.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Ofertas de la semana
+Date: Sat, 19 Dec 2026 04:00:00 +0000
+Message-ID: <164.newsletter@corpus.doppel.invalid>
+Reply-To: "Booking.com" <respuestas@booking.com>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: newsletter
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Mira lo nuevo que tenemos para ti.</p>
+<p><a href="https://www.booking.com/c/c/37">Ver oferta</a></p>
+<p><a href="https://apps.apple.com/co/app/id1">Disponible en el App Store</a></p>
+</body></html>

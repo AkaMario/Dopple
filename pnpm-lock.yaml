@@ -222,6 +222,19 @@ importers:
         specifier: ^0.21.5
         version: 0.21.5(rolldown@1.5.1)(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0))
 
+  tools/eval:
+    dependencies:
+      '@doppel/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.12
+        version: 26.6.12
+      typescript:
+        specifier: ^7.1.2
+        version: 7.1.2
+
 packages:
 
   '@1natsu/wait-element@5.0.0':

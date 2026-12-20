@@ -1,0 +1,17 @@
+From: =?UTF-8?B?VGllbmRhIMORYW5kw7o=?= <ventas@nandu.com.co>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Novedades
+Date: Sat, 19 Dec 2026 11:00:00 +0000
+Message-ID: <165.newsletter@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: newsletter
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Mira lo nuevo que tenemos para ti.</p>
+<p><a href="https://t.sendgrid.net/c/38">Ver oferta</a></p>
+<p><a href="https://t.sendgrid.net/v/38">nandu.com.co</a></p>
+</body></html>

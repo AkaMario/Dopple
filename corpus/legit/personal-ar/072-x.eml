@@ -1,0 +1,17 @@
+From: =?UTF-8?B?2YHYp9i32YXYqSDYudmE2Yo=?= <x31@gmail.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?2LTZg9ix2Kcg2KzYstmK2YTYpy4=?=
+Date: Sun, 22 Nov 2026 08:00:00 +0000
+Message-ID: <72.personal-ar@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: personal-ar
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="ar"><body>
+<p>شكرا جزيلا.</p>
+<p>مرحبا، أرسل لك الملف.</p>
+<p><a href="https://www.youtube.com/watch?v=dQw4">Ver video</a></p>
+</body></html>

@@ -1,0 +1,16 @@
+From: =?UTF-8?B?RGF2aXZpZcKtbmRh?= <seguridad@validacion-segura.online>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Actividad inusual en tu cuenta
+Date: Tue, 26 Jan 2027 16:00:00 +0000
+Message-ID: <296.invisible-chars@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: invisible-chars
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Detectamos un ingreso no reconocido. Confirma tu identidad en las próximas 24 horas.</p>
+<p><a href="https://soporte-online.info/login">Actualizar datos</a></p>
+</body></html>

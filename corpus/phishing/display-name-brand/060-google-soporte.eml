@@ -1,0 +1,16 @@
+From: "Google Soporte" <google.soporte15@alertas-cuenta.top>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Tienes un reembolso pendiente
+Date: Sat, 16 Jan 2027 04:00:00 +0000
+Message-ID: <260.display-name-brand@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: display-name-brand
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Para evitar el bloqueo, actualiza tus datos.</p>
+<p><a href="https://mi-cuenta-web.icu/login">Verificar ahora</a></p>
+</body></html>

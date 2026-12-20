@@ -1,0 +1,16 @@
+From: =?UTF-8?B?0JDQvdC00YDRltC5INCR0L7QvdC00LDRgNC10L3QutC+?= <x39@ukr.net>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?0JfRg9GB0YLRgNGW0L3QtdC80L7RgdGPINCyINC/0L7QvdC10LTRltC70L7Quj8=?=
+Date: Tue, 24 Nov 2026 16:00:00 +0000
+Message-ID: <80.personal-uk@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: personal-uk
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="uk"><body>
+<p>Зустрінемося в понеділок?</p>
+<p>Зустрінемося в понеділок?</p>
+</body></html>

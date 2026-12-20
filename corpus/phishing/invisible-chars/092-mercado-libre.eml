@@ -1,0 +1,16 @@
+From: =?UTF-8?B?TWVyY2Fk4oGgbyBMaWJyZQ==?= <alertas@seguridad-clientes.xyz>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Actividad inusual en tu cuenta
+Date: Mon, 25 Jan 2027 12:00:00 +0000
+Message-ID: <292.invisible-chars@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: invisible-chars
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Para evitar el bloqueo, actualiza tus datos.</p>
+<p><a href="https://mi-cuenta-web.icu/secure">Verify now</a></p>
+</body></html>

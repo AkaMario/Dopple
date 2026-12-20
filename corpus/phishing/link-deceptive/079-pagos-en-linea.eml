@@ -1,0 +1,16 @@
+From: =?UTF-8?B?UGFnb3MgZW4gbMOtbmVh?= <seguridad@atencion-usuarios.store>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Actividad inusual en tu cuenta
+Date: Thu, 21 Jan 2027 17:00:00 +0000
+Message-ID: <279.link-deceptive@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: link-deceptive
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Para evitar el bloqueo, actualiza tus datos.</p>
+<p><a href="https://atencion-usuarios.store/mercado-libre/login">www.mercadolibre.com.co</a></p>
+</body></html>

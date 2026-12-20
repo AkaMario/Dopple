@@ -1,0 +1,16 @@
+From: "Security Team" <alertas@xn--googl-3we.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?VmVyaWZpY2FjacOzbiBvYmxpZ2F0b3JpYQ==?=
+Date: Wed, 06 Jan 2027 06:00:00 +0000
+Message-ID: <226.idn-domain@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: idn-domain
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Para evitar el bloqueo, actualiza tus datos.</p>
+<p><a href="https://verificacion24.site/login">Ingresar</a></p>
+</body></html>

@@ -1,0 +1,16 @@
+From: "Comunidad Microsoft Colombia" <info@email.meetup.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Meetup de Azure
+Date: Tue, 29 Dec 2026 16:00:00 +0000
+Message-ID: <200.tricky-brand-in-org-name@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: tricky-brand-in-org-name
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Nos vemos el martes.</p>
+<p><a href="https://www.meetup.com/comunidad">Ver en Meetup</a></p>
+</body></html>

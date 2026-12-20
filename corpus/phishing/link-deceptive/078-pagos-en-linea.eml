@@ -1,0 +1,16 @@
+From: =?UTF-8?B?UGFnb3MgZW4gbMOtbmVh?= <seguridad@soporte-online.info>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?VHUgY3VlbnRhIHNlcsOhIHN1c3BlbmRpZGE=?=
+Date: Thu, 21 Jan 2027 10:00:00 +0000
+Message-ID: <278.link-deceptive@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: link-deceptive
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Detectamos un ingreso no reconocido. Confirma tu identidad en las próximas 24 horas.</p>
+<p><a href="https://seguridad-clientes.xyz/nequi/login">https://www.nequi.com.co/login</a></p>
+</body></html>

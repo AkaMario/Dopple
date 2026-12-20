@@ -1,0 +1,17 @@
+From: =?UTF-8?B?UGF1bGEgQW5kcmVhIEPDoXJkZW5hcw==?= <paula.andrea.cardenas24@unal.edu.co>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Adjunto las fotos del paseo.
+Date: Fri, 20 Nov 2026 07:00:00 +0000
+Message-ID: <65.personal-es@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: personal-es
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>¿Nos vemos el jueves a las 3?</p>
+<p>Te envío el documento que hablamos ayer.</p>
+<p><a href="https://1drv.ms/f/s!abc">Carpeta compartida</a></p>
+</body></html>

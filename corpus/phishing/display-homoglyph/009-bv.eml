@@ -1,0 +1,16 @@
+From: =?UTF-8?B?Qs6SVs6R?= <no-reply@soporte-online.info>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?VHUgY3VlbnRhIHNlcsOhIHN1c3BlbmRpZGE=?=
+Date: Fri, 01 Jan 2027 07:00:00 +0000
+Message-ID: <209.display-homoglyph@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: display-homoglyph
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Para evitar el bloqueo, actualiza tus datos.</p>
+<p><a href="https://alertas-cuenta.top/verificar">Actualizar datos</a></p>
+</body></html>

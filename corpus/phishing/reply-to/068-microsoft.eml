@@ -1,0 +1,16 @@
+From: "Microsoft" <account-security-noreply@accountprotection.microsoft.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Confirma tus datos
+Date: Mon, 18 Jan 2027 12:00:00 +0000
+Message-ID: <268.reply-to@corpus.doppel.invalid>
+Reply-To: <soporte@servicio-cliente.live>
+Authentication-Results: mx.ejemplo.com; spf=fail smtp.mailfrom=x; dkim=none; dmarc=fail (p=NONE)
+X-Doppel-Label: phishing
+X-Doppel-Technique: reply-to
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Detectamos un ingreso no reconocido. Confirma tu identidad en las próximas 24 horas.</p>
+</body></html>

@@ -1,0 +1,16 @@
+From: =?UTF-8?B?7J207KeA7J2A?= <x45@daum.net>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?7J6Q66OMIOuztOuCtOuTnOumveuLiOuLpC4=?=
+Date: Thu, 26 Nov 2026 10:00:00 +0000
+Message-ID: <86.personal-ko@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: personal-ko
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="ko"><body>
+<p>감사합니다.</p>
+<p>감사합니다.</p>
+</body></html>

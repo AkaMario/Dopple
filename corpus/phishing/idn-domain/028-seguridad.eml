@@ -1,0 +1,16 @@
+From: "Seguridad" <alertas@xn--nequ-o9d.com.co>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Tienes un reembolso pendiente
+Date: Wed, 06 Jan 2027 20:00:00 +0000
+Message-ID: <228.idn-domain@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: idn-domain
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Detectamos un ingreso no reconocido. Confirma tu identidad en las próximas 24 horas.</p>
+<p><a href="https://validacion-segura.online/login">Verificar ahora</a></p>
+</body></html>

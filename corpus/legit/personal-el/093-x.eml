@@ -1,0 +1,16 @@
+From: =?UTF-8?B?zprPjs+Dz4TOsc+CIM6dzrnOus6/zrvOrM6/z4U=?= <x52@yahoo.gr>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?zpXPhc+HzrHPgc65z4PPhM+OIM+Azr/Ou8+NIQ==?=
+Date: Sat, 28 Nov 2026 11:00:00 +0000
+Message-ID: <93.personal-el@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: personal-el
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="el"><body>
+<p>Καλημέρα, σας στέλνω το αρχείο.</p>
+<p>Καλημέρα, σας στέλνω το αρχείο.</p>
+</body></html>

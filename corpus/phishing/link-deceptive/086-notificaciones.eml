@@ -1,0 +1,16 @@
+From: "Notificaciones" <no-reply@seguridad-clientes.xyz>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Unusual sign-in activity
+Date: Sat, 23 Jan 2027 18:00:00 +0000
+Message-ID: <286.link-deceptive@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: link-deceptive
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>We noticed unusual activity. Verify your account to continue.</p>
+<p><a href="https://verificacion24.site/google/login">https://myaccount.google.com</a></p>
+</body></html>

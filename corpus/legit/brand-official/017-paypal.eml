@@ -1,0 +1,17 @@
+From: "PayPal" <service@intl.paypal.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?VHUgZXh0cmFjdG8gZXN0w6EgZGlzcG9uaWJsZQ==?=
+Date: Fri, 06 Nov 2026 07:00:00 +0000
+Message-ID: <17.brand-official@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: brand-official
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Hola, te escribimos para informarte sobre tu cuenta.</p>
+<p><a href="https://www.paypal.com/ayuda">Ingresar</a></p>
+<p><a href="https://click.paypal.com/u/16">Cancelar suscripción</a></p>
+</body></html>

@@ -1,0 +1,16 @@
+From: =?UTF-8?B?5bGx55SwS2Vu?= <ken20@gmail.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?44KI44KN44GX44GP44GK6aGY44GE44GX44G+44GZ44CC?=
+Date: Thu, 19 Nov 2026 03:00:00 +0000
+Message-ID: <61.personal-ja@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: personal-ja
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="ja"><body>
+<p>資料を送ります。</p>
+<p>資料を送ります。</p>
+</body></html>

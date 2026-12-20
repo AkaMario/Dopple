@@ -33,6 +33,22 @@ describe("modelo de amenazas", () => {
     expect(v.signals).toEqual([expect.objectContaining({ kind: "brand-impersonation", brandId: "nequi", homoglyph: false })]);
   });
 
+  it("marcas en mayúsculas con «I» (que se parece a «l»)", () => {
+    for (const name of ["DIAN Soporte", "NEQUI", "MICROSOFT Security"]) {
+      expect(analyze(envelope({ name, from: "x@gmail.com" })).level, name).toBe("danger");
+    }
+  });
+
+  it("sigla con homóglifos aunque esté en minúsculas", () => {
+    const v = analyze(envelope({ name: "dia\u0578", from: "x@dominio.xyz" })); // «n» armenia
+    expect(v.signals).toContainEqual(expect.objectContaining({ kind: "brand-impersonation", brandId: "dian", homoglyph: true }));
+  });
+
+  it("latino mezclado con un alfabeto de uso limitado (cheroqui)", () => {
+    const v = analyze(envelope({ name: "\u13A0atos", from: "x@dominio.xyz" }));
+    expect(v.signals.map((s) => s.kind)).toContain("mixed-script");
+  });
+
   it("Reply-To desviado suma, pero solo no basta para avisar", () => {
     const v = analyze(envelope({ name: "Tienda", from: "ventas@tienda.com", replyTo: ["cobros@otro-dominio.ru"] }));
     expect(kinds(v)).toEqual(["reply-to-mismatch"]);

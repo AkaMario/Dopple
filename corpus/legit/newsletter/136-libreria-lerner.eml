@@ -1,0 +1,18 @@
+From: =?UTF-8?B?TGlicmVyw61hIExlcm5lcg==?= <boletin@librerialerner.com.co>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Ofertas de la semana
+Date: Fri, 11 Dec 2026 00:00:00 +0000
+Message-ID: <136.newsletter@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: newsletter
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Mira lo nuevo que tenemos para ti.</p>
+<p><a href="https://mailchi.mp/c/9">Ver oferta</a></p>
+<p><a href="https://play.google.com/store/apps/details?id=app">Descarga en Google Play</a></p>
+<p><a href="https://mailchi.mp/v/9">www.librerialerner.com.co</a></p>
+</body></html>

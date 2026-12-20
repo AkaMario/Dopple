@@ -1,0 +1,17 @@
+From: =?UTF-8?B?6rmA66+87IiY?= <x57@naver.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?6rCQ7IKs7ZWp64uI64ukLg==?=
+Date: Sun, 29 Nov 2026 22:00:00 +0000
+Message-ID: <98.personal-ko@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: personal-ko
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="ko"><body>
+<p>자료 보내드립니다.</p>
+<p>감사합니다.</p>
+<p><a href="https://es.wikipedia.org/wiki/Hom%C3%B3grafo">es.wikipedia.org</a></p>
+</body></html>

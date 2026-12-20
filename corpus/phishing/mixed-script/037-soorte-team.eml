@@ -1,0 +1,16 @@
+From: =?UTF-8?B?U2/RgG9ydGUgVGVhbQ==?= <no-reply@mi-cuenta-web.icu>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Actividad inusual en tu cuenta
+Date: Sat, 09 Jan 2027 11:00:00 +0000
+Message-ID: <237.mixed-script@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: mixed-script
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>We noticed unusual activity. Verify your account to continue.</p>
+<p><a href="https://centro-ayuda.shop/verificar">Actualizar datos</a></p>
+</body></html>

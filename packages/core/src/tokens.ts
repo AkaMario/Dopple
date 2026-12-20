@@ -11,6 +11,11 @@ export interface Token {
   plain: string;
   /** Clave de comparación: lo que la palabra «parece» ser. */
   key: string;
+  /**
+   * Claves alternativas. La «I» mayúscula se parece a «l», así que «DIAN» da
+   * «dlan»; también se guarda la clave de la palabra en minúsculas («dian»).
+   */
+  keys: readonly string[];
 }
 
 const MARK = /^\p{M}$/u;
@@ -30,7 +35,11 @@ export function tokenize(text: string): Token[] {
   const tokens: Token[] = [];
   let current = "";
   const flush = () => {
-    if (current) tokens.push({ original: current, plain: plainForm(current), key: comparisonKey(current) });
+    if (current) {
+      const key = comparisonKey(current);
+      const lower = comparisonKey(current.toLowerCase());
+      tokens.push({ original: current, plain: plainForm(current), key, keys: key === lower ? [key] : [key, lower] });
+    }
     current = "";
   };
   for (const ch of normalizeText(text)) {

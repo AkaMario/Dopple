@@ -1,0 +1,16 @@
+From: =?UTF-8?B?0J3QvtCy0LAg0L/QvtGI0YLQsA==?= <info@novaposhta.ua>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?0JLQsNGI0LAg0L/QvtGB0LjQu9C60LAg0LIg0LTQvtGA0L7Qt9GWLg==?=
+Date: Sun, 27 Dec 2026 15:00:00 +0000
+Message-ID: <193.international@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: international
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="uk"><body>
+<p>Ваша посилка в дорозі.</p>
+<p><a href="https://novaposhta.ua/tracking">Відстежити</a></p>
+</body></html>

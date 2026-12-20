@@ -1,0 +1,17 @@
+From: =?UTF-8?B?4KSw4KS+4KS54KWB4KSyIOCktuCksOCljeCkruCkvg==?= <x35@gmail.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?4KSn4KSo4KWN4KSv4KS14KS+4KSmIQ==?=
+Date: Mon, 23 Nov 2026 12:00:00 +0000
+Message-ID: <76.personal-hi@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: personal-hi
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="hi"><body>
+<p>फ़ाइल संलग्न है।</p>
+<p>धन्यवाद!</p>
+<p><a href="https://www.youtube.com/watch?v=dQw4">Ver video</a></p>
+</body></html>

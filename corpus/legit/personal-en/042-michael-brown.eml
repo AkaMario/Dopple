@@ -1,0 +1,17 @@
+From: "Michael Brown" <michael.brown1@company.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Let me know what you think.
+Date: Fri, 13 Nov 2026 14:00:00 +0000
+Message-ID: <42.personal-en@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: personal-en
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="en"><body>
+<p>Can we move the meeting to Friday?</p>
+<p>Thanks for your help last week.</p>
+<p><a href="https://1drv.ms/f/s!abc">Carpeta compartida</a></p>
+</body></html>

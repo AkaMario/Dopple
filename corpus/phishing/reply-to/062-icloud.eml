@@ -1,0 +1,16 @@
+From: "iCloud" <noreply@email.apple.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Your account is on hold
+Date: Sat, 16 Jan 2027 18:00:00 +0000
+Message-ID: <262.reply-to@corpus.doppel.invalid>
+Reply-To: <pagos@alertas-cuenta.top>
+Authentication-Results: mx.ejemplo.com; spf=fail smtp.mailfrom=x; dkim=none; dmarc=fail (p=NONE)
+X-Doppel-Label: phishing
+X-Doppel-Technique: reply-to
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Para evitar el bloqueo, actualiza tus datos.</p>
+</body></html>

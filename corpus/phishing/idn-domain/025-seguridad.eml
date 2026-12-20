@@ -1,0 +1,16 @@
+From: "Seguridad" <alertas@xn--googl-3we.co>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Confirma tus datos
+Date: Tue, 05 Jan 2027 23:00:00 +0000
+Message-ID: <225.idn-domain@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: idn-domain
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Detectamos un ingreso no reconocido. Confirma tu identidad en las próximas 24 horas.</p>
+<p><a href="https://seguridad-clientes.xyz/login">Verify now</a></p>
+</body></html>

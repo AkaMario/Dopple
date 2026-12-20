@@ -1,0 +1,16 @@
+From: =?UTF-8?B?yaLOv29nbGU=?= <soporte@soporte-online.info>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Pago rechazado
+Date: Tue, 29 Dec 2026 23:00:00 +0000
+Message-ID: <201.display-homoglyph@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: display-homoglyph
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Detectamos un ingreso no reconocido. Confirma tu identidad en las próximas 24 horas.</p>
+<p><a href="https://centro-ayuda.shop/secure">Actualizar datos</a></p>
+</body></html>

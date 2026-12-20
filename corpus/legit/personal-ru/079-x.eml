@@ -1,0 +1,16 @@
+From: =?UTF-8?B?0JDQvdC90LAg0J/QsNCy0LvQvtCy0LA=?= <x38@gmail.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?0KHQv9Cw0YHQuNCx0L4g0LfQsCDQv9C+0LzQvtGJ0Ywu?=
+Date: Tue, 24 Nov 2026 09:00:00 +0000
+Message-ID: <79.personal-ru@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: personal-ru
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="ru"><body>
+<p>Привет! Отправляю документы.</p>
+<p>Встретимся завтра в офисе?</p>
+</body></html>

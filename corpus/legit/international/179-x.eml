@@ -1,0 +1,16 @@
+From: =?UTF-8?B?0KHQsdC10YDQsdCw0L3Qug==?= <info@sberbank.ru>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?0JLQsNGI0LAg0LLRi9C/0LjRgdC60LAg0LPQvtGC0L7QstCwLg==?=
+Date: Wed, 23 Dec 2026 13:00:00 +0000
+Message-ID: <179.international@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: international
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="ru"><body>
+<p>Ваша выписка готова.</p>
+<p><a href="https://www.sberbank.ru/ru/person">Открыть</a></p>
+</body></html>

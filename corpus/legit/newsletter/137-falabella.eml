@@ -1,0 +1,16 @@
+From: "Falabella" <comunicaciones@falabella.com.co>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Ofertas de la semana
+Date: Fri, 11 Dec 2026 07:00:00 +0000
+Message-ID: <137.newsletter@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: newsletter
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Mira lo nuevo que tenemos para ti.</p>
+<p><a href="https://click.e.falabella.com.co/c/10">Ir a la tienda</a></p>
+</body></html>

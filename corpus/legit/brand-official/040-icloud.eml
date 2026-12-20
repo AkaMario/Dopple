@@ -1,0 +1,18 @@
+From: "iCloud" <no_reply@email.apple.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?Q29uZmlybWFjacOzbiBkZSBwYWdv?=
+Date: Fri, 13 Nov 2026 00:00:00 +0000
+Message-ID: <40.brand-official@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: brand-official
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Hola, te escribimos para informarte sobre tu cuenta.</p>
+<p><a href="https://www.apple.com/cuenta">Ver detalle</a></p>
+<p><a href="https://www.apple.com">www.apple.com</a></p>
+<p><a href="https://click.apple.com/u/39">Cancelar suscripción</a></p>
+</body></html>

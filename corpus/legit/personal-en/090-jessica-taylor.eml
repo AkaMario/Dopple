@@ -1,0 +1,17 @@
+From: "Jessica Taylor" <jessica.taylor49@university.edu>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Thanks for your help last week.
+Date: Fri, 27 Nov 2026 14:00:00 +0000
+Message-ID: <90.personal-en@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: personal-en
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="en"><body>
+<p>Here is the file we discussed.</p>
+<p>Here is the file we discussed.</p>
+<p><a href="https://1drv.ms/f/s!abc">Carpeta compartida</a></p>
+</body></html>

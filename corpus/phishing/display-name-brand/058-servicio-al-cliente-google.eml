@@ -1,0 +1,16 @@
+From: "Servicio al cliente Google" <google.soporte13@outlook.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Pago rechazado
+Date: Fri, 15 Jan 2027 14:00:00 +0000
+Message-ID: <258.display-name-brand@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: display-name-brand
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>We noticed unusual activity. Verify your account to continue.</p>
+<p><a href="https://mi-cuenta-web.icu/secure">Ingresar</a></p>
+</body></html>

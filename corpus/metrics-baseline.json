@@ -1,0 +1,123 @@
+{
+  "legit": 200,
+  "phishing": 100,
+  "detectionRate": 0.97,
+  "falsePositiveRate": 0.01,
+  "byTechnique": {
+    "legit/brand-official": {
+      "total": 40,
+      "flagged": 0,
+      "rate": 0
+    },
+    "legit/international": {
+      "total": 32,
+      "flagged": 0,
+      "rate": 0
+    },
+    "legit/newsletter": {
+      "total": 40,
+      "flagged": 0,
+      "rate": 0
+    },
+    "legit/personal-ar": {
+      "total": 7,
+      "flagged": 0,
+      "rate": 0
+    },
+    "legit/personal-de": {
+      "total": 7,
+      "flagged": 0,
+      "rate": 0
+    },
+    "legit/personal-el": {
+      "total": 7,
+      "flagged": 0,
+      "rate": 0
+    },
+    "legit/personal-en": {
+      "total": 8,
+      "flagged": 0,
+      "rate": 0
+    },
+    "legit/personal-es": {
+      "total": 8,
+      "flagged": 0,
+      "rate": 0
+    },
+    "legit/personal-hi": {
+      "total": 7,
+      "flagged": 0,
+      "rate": 0
+    },
+    "legit/personal-ja": {
+      "total": 7,
+      "flagged": 0,
+      "rate": 0
+    },
+    "legit/personal-ko": {
+      "total": 7,
+      "flagged": 0,
+      "rate": 0
+    },
+    "legit/personal-pt": {
+      "total": 7,
+      "flagged": 0,
+      "rate": 0
+    },
+    "legit/personal-ru": {
+      "total": 7,
+      "flagged": 0,
+      "rate": 0
+    },
+    "legit/personal-uk": {
+      "total": 7,
+      "flagged": 0,
+      "rate": 0
+    },
+    "legit/personal-zh": {
+      "total": 7,
+      "flagged": 0,
+      "rate": 0
+    },
+    "legit/tricky-brand-in-org-name": {
+      "total": 2,
+      "flagged": 2,
+      "rate": 1
+    },
+    "phishing/display-homoglyph": {
+      "total": 16,
+      "flagged": 15,
+      "rate": 0.9375
+    },
+    "phishing/display-name-brand": {
+      "total": 16,
+      "flagged": 14,
+      "rate": 0.875
+    },
+    "phishing/idn-domain": {
+      "total": 14,
+      "flagged": 14,
+      "rate": 1
+    },
+    "phishing/invisible-chars": {
+      "total": 14,
+      "flagged": 14,
+      "rate": 1
+    },
+    "phishing/link-deceptive": {
+      "total": 14,
+      "flagged": 14,
+      "rate": 1
+    },
+    "phishing/mixed-script": {
+      "total": 14,
+      "flagged": 14,
+      "rate": 1
+    },
+    "phishing/reply-to": {
+      "total": 12,
+      "flagged": 12,
+      "rate": 1
+    }
+  }
+}

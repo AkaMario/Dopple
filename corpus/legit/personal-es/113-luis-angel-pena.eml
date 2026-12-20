@@ -1,0 +1,16 @@
+From: =?UTF-8?B?THVpcyDDgW5nZWwgUGXDsWE=?= <luis.angel.pena72@outlook.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Gracias por la ayuda con el informe.
+Date: Fri, 04 Dec 2026 07:00:00 +0000
+Message-ID: <113.personal-es@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: personal-es
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>¿Nos vemos el jueves a las 3?</p>
+<p>Adjunto las fotos del paseo.</p>
+</body></html>

@@ -1,0 +1,16 @@
+From: "Security Team" <no-reply@xn--davivieda-wnk.net>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Tienes un reembolso pendiente
+Date: Sun, 03 Jan 2027 22:00:00 +0000
+Message-ID: <218.idn-domain@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: idn-domain
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>We noticed unusual activity. Verify your account to continue.</p>
+<p><a href="https://validacion-segura.online/verificar">Actualizar datos</a></p>
+</body></html>

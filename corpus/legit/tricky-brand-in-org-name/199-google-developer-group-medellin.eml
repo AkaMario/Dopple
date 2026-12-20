@@ -1,0 +1,16 @@
+From: =?UTF-8?B?R29vZ2xlIERldmVsb3BlciBHcm91cCBNZWRlbGzDrW4=?= <noreply@gdg.community.dev>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Nuevo evento: DevFest
+Date: Tue, 29 Dec 2026 09:00:00 +0000
+Message-ID: <199.tricky-brand-in-org-name@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: tricky-brand-in-org-name
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Te invitamos al DevFest de este año.</p>
+<p><a href="https://gdg.community.dev/events/devfest">Inscríbete</a></p>
+</body></html>

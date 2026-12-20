@@ -1,0 +1,16 @@
+From: =?UTF-8?B?UGF5UOKAi2Fs?= <alertas@soporte-online.info>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?VmVyaWZpY2FjacOzbiBvYmxpZ2F0b3JpYQ==?=
+Date: Sun, 24 Jan 2027 15:00:00 +0000
+Message-ID: <289.invisible-chars@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: invisible-chars
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Detectamos un ingreso no reconocido. Confirma tu identidad en las próximas 24 horas.</p>
+<p><a href="https://soporte-online.info/login">Ingresar</a></p>
+</body></html>

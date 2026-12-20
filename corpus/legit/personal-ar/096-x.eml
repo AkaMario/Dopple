@@ -1,0 +1,17 @@
+From: =?UTF-8?B?2YrZiNiz2YEg2K3Ys9mG?= <x55@gmail.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?2YXYsdit2KjYp9iMINij2LHYs9mEINmE2YMg2KfZhNmF2YTZgS4=?=
+Date: Sun, 29 Nov 2026 08:00:00 +0000
+Message-ID: <96.personal-ar@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: personal-ar
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="ar"><body>
+<p>شكرا جزيلا.</p>
+<p>شكرا جزيلا.</p>
+<p><a href="https://docs.google.com/document/d/abc">docs.google.com/document/d/abc</a></p>
+</body></html>

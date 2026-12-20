@@ -1,0 +1,16 @@
+From: =?UTF-8?B?64Sk7J2067KE?= <noreply@naver.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?66Gc6re47J24IOyVjOumvA==?=
+Date: Tue, 29 Dec 2026 02:00:00 +0000
+Message-ID: <198.international@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: international
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="ko"><body>
+<p>로그인 알림</p>
+<p><a href="https://www.naver.com">naver.com</a></p>
+</body></html>

@@ -1,0 +1,16 @@
+From: =?UTF-8?B?QmFuY+KAjG9sb21iaWE=?= <servicio@atencion-usuarios.store>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Confirma tus datos
+Date: Wed, 27 Jan 2027 20:00:00 +0000
+Message-ID: <300.invisible-chars@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: invisible-chars
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Para evitar el bloqueo, actualiza tus datos.</p>
+<p><a href="https://soporte-online.info/verificar">Verificar ahora</a></p>
+</body></html>

@@ -1,0 +1,16 @@
+From: =?UTF-8?B?TcO8bGxlciBHbWJI?= <kontakt@xn--mller-kva.de>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Ihre Bestellung wurde versandt.
+Date: Mon, 21 Dec 2026 12:00:00 +0000
+Message-ID: <172.international@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: international
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="de"><body>
+<p>Ihre Bestellung wurde versandt.</p>
+<p><a href="https://xn--mller-kva.de/bestellung">müller.de</a></p>
+</body></html>

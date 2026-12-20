@@ -1,0 +1,16 @@
+From: =?UTF-8?B?5qW95aSp5biC5aC0?= <info@rakuten.co.jp>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?44GU5rOo5paH44GC44KK44GM44Go44GG44GU44GW44GE44G+44GZ44CC?=
+Date: Mon, 21 Dec 2026 19:00:00 +0000
+Message-ID: <173.international@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: international
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="ja"><body>
+<p>ご注文ありがとうございます。</p>
+<p><a href="https://www.rakuten.co.jp/order">注文を確認</a></p>
+</body></html>

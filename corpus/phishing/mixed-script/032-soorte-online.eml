@@ -1,0 +1,16 @@
+From: =?UTF-8?B?U2/RgG9ydGUgT25saW5l?= <servicio@mi-cuenta-web.icu>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Your account is on hold
+Date: Fri, 08 Jan 2027 00:00:00 +0000
+Message-ID: <232.mixed-script@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: mixed-script
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Detectamos un ingreso no reconocido. Confirma tu identidad en las próximas 24 horas.</p>
+<p><a href="https://alertas-cuenta.top/secure">Ingresar</a></p>
+</body></html>

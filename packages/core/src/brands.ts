@@ -48,8 +48,8 @@ export function findBrandMentions(tokens: readonly Token[], brands: readonly Bra
     for (let i = 0; i < tokens.length; i++) {
       let matched: Token[] | undefined;
       const window = tokens.slice(i, i + kw.keys.length);
-      if (window.length === kw.keys.length && window.every((t, j) => t.key === kw.keys[j])) matched = window;
-      else if (kw.keys.length > 1 && tokens[i]!.key === kw.keys.join("")) matched = [tokens[i]!];
+      if (window.length === kw.keys.length && window.every((t, j) => t.keys.includes(kw.keys[j]!))) matched = window;
+      else if (kw.keys.length > 1 && tokens[i]!.keys.includes(kw.keys.join(""))) matched = [tokens[i]!];
       if (!matched) continue;
 
       const plainText = matched.map((t) => t.plain).join(matched.length > 1 ? " " : "");
@@ -57,7 +57,8 @@ export function findBrandMentions(tokens: readonly Token[], brands: readonly Bra
       const homoglyph = plainText !== expected;
       const original = matched.map((t) => t.original).join(" ");
       if (kw.brand.homoglyphOnly && !homoglyph) continue;
-      if (kw.brand.uppercaseOnly && original !== original.toUpperCase()) continue;
+      // Escrita con homóglifos, la sigla es sospechosa también en minúsculas.
+      if (kw.brand.uppercaseOnly && !homoglyph && original !== original.toUpperCase()) continue;
 
       const prev = found.get(kw.brand.id);
       // Si la misma marca aparece varias veces, quedarse con la mención con homóglifos.

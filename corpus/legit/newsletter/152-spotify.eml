@@ -1,0 +1,17 @@
+From: "Spotify" <no-reply@spotify.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Novedades
+Date: Tue, 15 Dec 2026 16:00:00 +0000
+Message-ID: <152.newsletter@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: newsletter
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Mira lo nuevo que tenemos para ti.</p>
+<p><a href="https://wl.spotify.com/c/25">Ver oferta</a></p>
+<p><a href="https://wl.spotify.com/v/25">www.spotify.com</a></p>
+</body></html>

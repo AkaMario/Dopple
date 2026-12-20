@@ -1,0 +1,16 @@
+From: "BBVA Colombia" <notificaciones@bbva.mx>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Your account is on hold
+Date: Mon, 18 Jan 2027 19:00:00 +0000
+Message-ID: <269.reply-to@corpus.doppel.invalid>
+Reply-To: <pagos@alertas-cuenta.top>
+Authentication-Results: mx.ejemplo.com; spf=fail smtp.mailfrom=x; dkim=none; dmarc=fail (p=NONE)
+X-Doppel-Label: phishing
+X-Doppel-Technique: reply-to
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>We noticed unusual activity. Verify your account to continue.</p>
+</body></html>

@@ -1,0 +1,17 @@
+From: "Booking.com" <noreply@booking.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Novedades
+Date: Thu, 10 Dec 2026 10:00:00 +0000
+Message-ID: <134.newsletter@corpus.doppel.invalid>
+Reply-To: "Booking.com" <respuestas@booking.com>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: newsletter
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Mira lo nuevo que tenemos para ti.</p>
+<p><a href="https://www.booking.com/c/c/7">Ver oferta</a></p>
+</body></html>

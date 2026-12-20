@@ -1,0 +1,16 @@
+From: =?UTF-8?B?0KHQtdGA0LPQtdC5INCh0LzQuNGA0L3QvtCy?= <x14@yandex.ru>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?0J/RgNC40LLQtdGCISDQntGC0L/RgNCw0LLQu9GP0Y4g0LTQvtC60YPQvNC10L3RgtGLLg==?=
+Date: Tue, 17 Nov 2026 09:00:00 +0000
+Message-ID: <55.personal-ru@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: personal-ru
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="ru"><body>
+<p>Привет! Отправляю документы.</p>
+<p>Встретимся завтра в офисе?</p>
+</body></html>

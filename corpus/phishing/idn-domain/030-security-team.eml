@@ -1,0 +1,16 @@
+From: "Security Team" <alertas@xn--bbv-8cd.co>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Confirma tus datos
+Date: Thu, 07 Jan 2027 10:00:00 +0000
+Message-ID: <230.idn-domain@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: idn-domain
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Para evitar el bloqueo, actualiza tus datos.</p>
+<p><a href="https://seguridad-clientes.xyz/verificar">Verify now</a></p>
+</body></html>

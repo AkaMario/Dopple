@@ -1,0 +1,16 @@
+From: "DIAN Notificaciones" <notificaciones@dian.gov.co>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Unusual sign-in activity
+Date: Mon, 18 Jan 2027 05:00:00 +0000
+Message-ID: <267.reply-to@corpus.doppel.invalid>
+Reply-To: <soporte@notificaciones-co.click>
+Authentication-Results: mx.ejemplo.com; spf=fail smtp.mailfrom=x; dkim=none; dmarc=fail (p=NONE)
+X-Doppel-Label: phishing
+X-Doppel-Technique: reply-to
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Para evitar el bloqueo, actualiza tus datos.</p>
+</body></html>

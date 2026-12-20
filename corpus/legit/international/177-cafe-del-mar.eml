@@ -1,0 +1,16 @@
+From: =?UTF-8?B?Q2Fmw6kgZGVsIE1hcg==?= <hola@xn--caf-dma.es>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?VHUgcmVzZXJ2YSBlc3TDoSBjb25maXJtYWRhLg==?=
+Date: Tue, 22 Dec 2026 23:00:00 +0000
+Message-ID: <177.international@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: international
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Tu reserva está confirmada.</p>
+<p><a href="https://xn--caf-dma.es/reserva">café.es</a></p>
+</body></html>

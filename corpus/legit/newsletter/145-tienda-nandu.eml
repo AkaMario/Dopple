@@ -1,0 +1,17 @@
+From: =?UTF-8?B?VGllbmRhIMORYW5kw7o=?= <ventas@nandu.com.co>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Ofertas de la semana
+Date: Sun, 13 Dec 2026 15:00:00 +0000
+Message-ID: <145.newsletter@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: newsletter
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Mira lo nuevo que tenemos para ti.</p>
+<p><a href="https://t.sendgrid.net/c/18">Ver oferta</a></p>
+<p><a href="https://nandu.com.co/checkout">Paga con PayPal</a></p>
+</body></html>

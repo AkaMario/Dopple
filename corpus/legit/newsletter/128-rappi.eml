@@ -1,0 +1,18 @@
+From: "Rappi" <hola@rappi.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Novedades
+Date: Tue, 08 Dec 2026 16:00:00 +0000
+Message-ID: <128.newsletter@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: newsletter
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Mira lo nuevo que tenemos para ti.</p>
+<p><a href="https://links.rappi.com/c/1">Comprar ahora</a></p>
+<p><a href="https://apps.apple.com/co/app/id1">Disponible en el App Store</a></p>
+<p><a href="https://links.rappi.com/v/1">www.rappi.com.co</a></p>
+</body></html>

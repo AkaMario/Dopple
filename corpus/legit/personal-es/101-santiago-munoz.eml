@@ -1,0 +1,16 @@
+From: =?UTF-8?B?U2FudGlhZ28gTXXDsW96?= <santiago.munoz60@empresa.com.co>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?wr9Ob3MgdmVtb3MgZWwganVldmVzIGEgbGFzIDM/?=
+Date: Mon, 30 Nov 2026 19:00:00 +0000
+Message-ID: <101.personal-es@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: personal-es
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Adjunto las fotos del paseo.</p>
+<p>Gracias por la ayuda con el informe.</p>
+</body></html>

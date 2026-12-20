@@ -1,0 +1,17 @@
+From: =?UTF-8?B?0J3QsNGC0LDQu9GW0Y8g0JrQvtCy0LDQu9C10L3QutC+?= <x3@i.ua>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?0JTQvtCx0YDQvtCz0L4g0LTQvdGPISDQndCw0LTRgdC40LvQsNGOINC30LLRltGCLg==?=
+Date: Sat, 14 Nov 2026 04:00:00 +0000
+Message-ID: <44.personal-uk@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: personal-uk
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="uk"><body>
+<p>Доброго дня! Надсилаю звіт.</p>
+<p>Доброго дня! Надсилаю звіт.</p>
+<p><a href="https://1drv.ms/f/s!abc">Carpeta compartida</a></p>
+</body></html>

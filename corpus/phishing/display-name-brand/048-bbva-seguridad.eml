@@ -1,0 +1,16 @@
+From: "BBVA Seguridad" <bbva.soporte3@hotmail.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Tienes un reembolso pendiente
+Date: Tue, 12 Jan 2027 16:00:00 +0000
+Message-ID: <248.display-name-brand@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: display-name-brand
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Para evitar el bloqueo, actualiza tus datos.</p>
+<p><a href="https://verificacion24.site/login">Verificar ahora</a></p>
+</body></html>

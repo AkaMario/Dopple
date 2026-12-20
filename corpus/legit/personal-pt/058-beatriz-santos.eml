@@ -1,0 +1,17 @@
+From: "Beatriz Santos" <beatriz.santos17@bol.com.br>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Obrigado pela ajuda!
+Date: Wed, 18 Nov 2026 06:00:00 +0000
+Message-ID: <58.personal-pt@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: personal-pt
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="pt"><body>
+<p>Segue o arquivo.</p>
+<p>Segue o arquivo.</p>
+<p><a href="https://es.wikipedia.org/wiki/Hom%C3%B3grafo">es.wikipedia.org</a></p>
+</body></html>

@@ -1,0 +1,16 @@
+From: =?UTF-8?B?QmFuY9C+bG9tYmlh?= <seguridad@verificacion24.site>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Your account is on hold
+Date: Fri, 01 Jan 2027 14:00:00 +0000
+Message-ID: <210.display-homoglyph@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: display-homoglyph
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Para evitar el bloqueo, actualiza tus datos.</p>
+<p><a href="https://verificacion24.site/login">Verificar ahora</a></p>
+</body></html>

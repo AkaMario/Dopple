@@ -1,0 +1,16 @@
+From: "Davivienda" <davivienda.soporte6@outlook.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?VHUgY3VlbnRhIHNlcsOhIHN1c3BlbmRpZGE=?=
+Date: Wed, 13 Jan 2027 13:00:00 +0000
+Message-ID: <251.display-name-brand@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: display-name-brand
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Detectamos un ingreso no reconocido. Confirma tu identidad en las próximas 24 horas.</p>
+<p><a href="https://servicio-cliente.live/login">Actualizar datos</a></p>
+</body></html>

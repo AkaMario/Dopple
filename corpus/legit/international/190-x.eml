@@ -1,0 +1,16 @@
+From: =?UTF-8?B?zpXOu867zrfOvc65zrrOrCDOpM6xz4fPhc60z4HOv868zrXOr86x?= <info@elta.gr>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: =?UTF-8?B?zqTOvyDOtM6tzrzOsSDPg86xz4Igzq3Phs+EzrHPg861Lg==?=
+Date: Sat, 26 Dec 2026 18:00:00 +0000
+Message-ID: <190.international@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: international
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="el"><body>
+<p>Το δέμα σας έφτασε.</p>
+<p><a href="https://www.elta.gr">elta.gr</a></p>
+</body></html>

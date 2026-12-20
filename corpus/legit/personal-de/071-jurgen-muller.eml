@@ -1,0 +1,17 @@
+From: =?UTF-8?B?SsO8cmdlbiBNw7xsbGVy?= <jurgen.muller30@web.de>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Anbei die Unterlagen.
+Date: Sun, 22 Nov 2026 01:00:00 +0000
+Message-ID: <71.personal-de@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: personal-de
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="de"><body>
+<p>Anbei die Unterlagen.</p>
+<p>Vielen Dank!</p>
+<p><a href="https://es.wikipedia.org/wiki/Hom%C3%B3grafo">es.wikipedia.org</a></p>
+</body></html>

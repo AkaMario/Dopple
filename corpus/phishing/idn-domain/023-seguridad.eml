@@ -1,0 +1,16 @@
+From: "Seguridad" <alertas@xn--da-hoc57i.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Your account is on hold
+Date: Tue, 05 Jan 2027 09:00:00 +0000
+Message-ID: <223.idn-domain@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: phishing
+X-Doppel-Technique: idn-domain
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Para evitar el bloqueo, actualiza tus datos.</p>
+<p><a href="https://servicio-cliente.live/verificar">Actualizar datos</a></p>
+</body></html>

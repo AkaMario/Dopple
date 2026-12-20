@@ -1,0 +1,16 @@
+From: "Emily Johnson" <emily.johnson13@university.edu>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Let me know what you think.
+Date: Tue, 17 Nov 2026 02:00:00 +0000
+Message-ID: <54.personal-en@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: personal-en
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="en"><body>
+<p>Let me know what you think.</p>
+<p>Thanks for your help last week.</p>
+</body></html>

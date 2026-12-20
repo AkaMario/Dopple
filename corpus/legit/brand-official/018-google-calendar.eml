@@ -1,0 +1,18 @@
+From: "Google Calendar" <no-reply@accounts.google.com>
+To: "Usuario" <usuario@ejemplo.com>
+Subject: Security alert
+Date: Fri, 06 Nov 2026 14:00:00 +0000
+Message-ID: <18.brand-official@corpus.doppel.invalid>
+Authentication-Results: mx.ejemplo.com; spf=pass; dkim=pass; dmarc=pass
+X-Doppel-Label: legit
+X-Doppel-Technique: brand-official
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html lang="es"><body>
+<p>Hola, te escribimos para informarte sobre tu cuenta.</p>
+<p><a href="https://myaccount.google.com/cuenta">Ver detalle</a></p>
+<p><a href="https://myaccount.google.com">myaccount.google.com</a></p>
+<p><a href="https://click.myaccount.google.com/u/17">Cancelar suscripción</a></p>
+</body></html>
