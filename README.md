@@ -74,3 +74,7 @@ La lista de marcas está en `packages/core/src/data/brands.json`.
 La extensión mínima solo pide el permiso `activeTab`: lee la URL de la pestaña
 cuando abres el popup, la pasa a Unicode y resalta las letras que no son del
 alfabeto latino. No tiene `host_permissions` ni hace peticiones de red.
+
+## Licencia
+
+[MIT](LICENSE)

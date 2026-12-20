@@ -2,6 +2,7 @@
   "name": "@doppel/core",
   "version": "0.1.0",
   "description": "Motor de detección de homóglifos de Doppel: función pura, sin dependencias del navegador.",
+  "license": "MIT",
   "type": "module",
   "sideEffects": false,
   "exports": {
