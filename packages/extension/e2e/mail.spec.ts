@@ -140,3 +140,25 @@ test("popup en la bandeja de Gmail sin correo abierto, sin estado guardado", asy
   await popup.goto(`chrome-extension://${extensionId}/popup.html`);
   await expect(popup.locator("#level")).toHaveText(/Abre un correo|Open an email/);
 });
+
+test("el aviso vuelve si Gmail redibuja el correo", async ({ context }) => {
+  const page = await openGmail(context, gmailFixture("gmail-homoglyph.html"));
+  await expect(page.locator("[data-doppel-banner]")).toHaveCount(1);
+  // Gmail reemplaza el contenedor del cuerpo (por ejemplo al marcar como leído).
+  await page.evaluate(() => {
+    const wrapper = document.querySelector(".ii.gt")!;
+    wrapper.replaceWith(wrapper.cloneNode(true));
+  });
+  await page.waitForTimeout(500);
+  await expect(page.locator("[data-doppel-banner]")).toHaveCount(1);
+  expect(await page.evaluate(() => document.querySelector("[data-doppel-banner]")?.nextElementSibling?.classList.contains("a3s"))).toBe(true);
+
+  // Gmail cambia el cuerpo por otro nodo dentro del mismo contenedor.
+  await page.evaluate(() => {
+    const body = document.querySelector(".a3s")!;
+    body.replaceWith(body.cloneNode(true));
+  });
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => document.querySelectorAll("[data-doppel-banner]").length)).toBe(1);
+  expect(await page.evaluate(() => document.querySelector("[data-doppel-banner]")?.nextElementSibling?.classList.contains("a3s"))).toBe(true);
+});

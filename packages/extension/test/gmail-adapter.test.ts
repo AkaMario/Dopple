@@ -114,3 +114,26 @@ describe("aviso: correo gratuito", () => {
     }
   });
 });
+
+describe("aviso: minimizar y ver detalles", () => {
+  it("al cerrar queda una barra con «Ver detalles» que lo vuelve a abrir", () => {
+    const s = { displayName: "Nequi", address: "x@gmail.com" };
+    const states: boolean[] = [];
+    const host = createBanner(analyze({ version: 1, from: s, links: [] }), { lang: "es", brands: DEFAULT_BRANDS, sender: s, onToggle: (c) => states.push(c), shadowMode: "open" })!;
+    document.body.append(host);
+    const root = host.shadowRoot!;
+    const button = (text: string) => [...root.querySelectorAll("button")].find((b) => b.textContent === text || b.getAttribute("aria-label") === text)!;
+    button("Minimizar aviso").click();
+    expect(host.isConnected).toBe(true);
+    expect(host.dataset.doppelCollapsed).toBe("true");
+    button("Ver detalles").click();
+    expect(host.dataset.doppelCollapsed).toBe("false");
+    expect(states).toEqual([true, false]);
+  });
+
+  it("se puede crear ya minimizado", () => {
+    const s = { displayName: "Nequi", address: "x@gmail.com" };
+    const host = createBanner(analyze({ version: 1, from: s, links: [] }), { lang: "es", brands: DEFAULT_BRANDS, sender: s, collapsed: true, shadowMode: "open" })!;
+    expect(host.dataset.doppelCollapsed).toBe("true");
+  });
+});

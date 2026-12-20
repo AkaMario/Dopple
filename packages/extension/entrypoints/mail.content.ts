@@ -14,7 +14,7 @@ import { BANNER_ATTR, createBanner } from "../ui/banner.ts";
 interface State {
   fingerprint: string;
   banner: HTMLElement | null;
-  dismissed: boolean;
+  collapsed: boolean;
   verdict: Verdict;
 }
 
@@ -55,21 +55,27 @@ async function run(ctx: ContentScriptContext, adapter: MailAdapter) {
   const render = (msg: OpenMessage): State | null => {
     const fingerprint = JSON.stringify(msg.envelope);
     const prev = states.get(msg.element);
-    if (prev && prev.fingerprint === fingerprint && (prev.dismissed || prev.banner === null || prev.banner.isConnected)) {
+    // Mismo correo y el aviso sigue justo antes del cuerpo: nada que hacer. Si
+    // Gmail redibujó el mensaje (el aviso quedó suelto o junto a un cuerpo que
+    // ya no se ve), se vuelve a montar, respetando si estaba minimizado.
+    if (prev && prev.fingerprint === fingerprint && (prev.banner === null || (prev.banner.isConnected && prev.banner.nextElementSibling === msg.body))) {
       return prev;
     }
     prev?.banner?.remove();
+    // Copias huérfanas del aviso (sin contenido) que quedan si el proveedor clona el mensaje.
+    for (const stray of msg.element.querySelectorAll(`[${BANNER_ATTR}]`)) stray.remove();
     if (!settings.enabled) return null;
 
     const brands = brandsFor(settings);
     const verdict = analyze(msg.envelope, { brands });
-    const state: State = { fingerprint, banner: null, dismissed: false, verdict };
+    const state: State = { fingerprint, banner: null, collapsed: prev?.fingerprint === fingerprint ? prev.collapsed : false, verdict };
     states.set(msg.element, state);
     state.banner = createBanner(verdict, {
       lang: resolveLang(settings.lang),
       brands,
       sender: msg.envelope.from,
-      onDismiss: () => (state.dismissed = true),
+      collapsed: state.collapsed,
+      onToggle: (collapsed) => (state.collapsed = collapsed),
       onTrust: (brandId, domain) => {
         if (settings.trusted.some((x) => x.brandId === brandId && x.domain === domain)) return;
         void saveSettings({ ...settings, trusted: [...settings.trusted, { brandId, domain }] });
@@ -113,6 +119,9 @@ async function run(ctx: ContentScriptContext, adapter: MailAdapter) {
     timer = setTimeout(scan, 200);
   });
   observer.observe(document.body, { childList: true, subtree: true });
+  // Red de seguridad: si Gmail mueve o reemplaza el mensaje sin que el
+  // observador lo note, el aviso vuelve a aparecer en menos de 2 s.
+  ctx.setInterval(scan, 2000);
   ctx.onInvalidated(() => {
     observer.disconnect();
     for (const b of document.querySelectorAll(`[${BANNER_ATTR}]`)) b.remove();

@@ -30,6 +30,9 @@ const CSS = `
   font-variant-numeric: tabular-nums; margin-top: 2px; }
 .danger .pill { background: #fee2e2; color: #991b1b; }
 .caution .pill { background: #fef3c7; color: #92400e; }
+.mini { display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 12px; }
+.mini .orb { width: 20px; height: 20px; margin: 0; }
+.mini .title { font-size: 14px; flex: 1; }
 .close { flex: none; font-size: 20px; line-height: 1; width: 28px; height: 28px; margin: -2px -4px 0 0; }
 .body { padding: 0 16px 12px 58px; }
 .row { margin: 0 0 6px; overflow-wrap: anywhere; }
@@ -122,7 +125,10 @@ export interface BannerOptions {
   lang: Lang;
   brands: readonly Brand[];
   sender?: { displayName: string; address: string };
-  onDismiss?: () => void;
+  /** Se llama al minimizar (true) o volver a abrir (false) el aviso. */
+  onToggle?: (collapsed: boolean) => void;
+  /** Mostrar el aviso minimizado: una barra con «Ver detalles». */
+  collapsed?: boolean;
   /** El usuario confirmó que el dominio del remitente es legítimo para esa marca. */
   onTrust?: (brandId: string, domain: string) => void;
   /** Solo para pruebas: en producción el shadow root es siempre cerrado. */
@@ -130,7 +136,7 @@ export interface BannerOptions {
 }
 
 /** Crea el aviso (sin insertarlo). Devuelve null si el veredicto no amerita aviso. */
-export function createBanner(verdict: Verdict, { lang, brands, sender, onDismiss, onTrust, shadowMode = "closed" }: BannerOptions): HTMLElement | null {
+export function createBanner(verdict: Verdict, { lang, brands, sender, onToggle, onTrust, collapsed = false, shadowMode = "closed" }: BannerOptions): HTMLElement | null {
   if (verdict.level === "none") return null;
   const level = verdict.level;
   const t = STRINGS[lang];
@@ -155,10 +161,7 @@ export function createBanner(verdict: Verdict, { lang, brands, sender, onDismiss
   close.type = "button";
   close.title = t.dismiss;
   close.setAttribute("aria-label", t.dismiss);
-  close.addEventListener("click", () => {
-    host.remove();
-    onDismiss?.();
-  });
+  close.addEventListener("click", () => setCollapsed(true));
   head.append(orb(level), titles, el("span", "pill", `${t.score} ${verdict.score}/100`), close);
 
   // Cuerpo: remitente, dominios oficiales de la marca imitada y motivos.
@@ -230,6 +233,26 @@ export function createBanner(verdict: Verdict, { lang, brands, sender, onDismiss
   foot.append(el("span", "spacer"), el("span", undefined, t.bannerFoot));
 
   box.append(head, body, foot);
-  root.append(style, box);
+
+  // Versión minimizada: sigue visible para que el aviso no se pierda.
+  const mini = el("div", `box mini ${level}`);
+  mini.setAttribute("role", "status");
+  const open = el("button", undefined, t.seeDetails);
+  open.type = "button";
+  open.addEventListener("click", () => setCollapsed(false));
+  mini.append(orb(level), el("p", "title", `Doppel · ${LEVEL_LABEL[lang][level]}`), open);
+
+  function setCollapsed(value: boolean) {
+    box.hidden = value;
+    mini.hidden = !value;
+    host.dataset.doppelCollapsed = String(value);
+    (value ? open : close).focus();
+    onToggle?.(value);
+  }
+  box.hidden = collapsed;
+  mini.hidden = !collapsed;
+  host.dataset.doppelCollapsed = String(collapsed);
+
+  root.append(style, box, mini);
   return host;
 }
