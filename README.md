@@ -1,62 +1,25 @@
 # Doppel
 
-Extensión de navegador open source que detecta correos y sitios que imitan a
+Extensión de navegador open source que marca los correos y sitios que imitan a
 una marca con caracteres Unicode de apariencia idéntica (homóglifos), como una
 «а» cirílica en lugar de una «a» latina. Todo el análisis ocurre en el
-navegador: ningún dato sale del equipo.
+navegador: ningún correo sale del equipo.
 
-> Estado: fase 1 (motor de detección) y una extensión mínima que revisa la
-> URL de la pestaña activa. La integración con Gmail viene después.
+![Banner de Doppel sobre un correo de «Bаncolombia» con «а» cirílica](docs/img/banner-gmail.png)
 
-![Popup de Doppel sobre pаypal.com con «а» cirílica](docs/img/popup-paypal-cirilico.png)
+## Qué hace
 
-## Estructura
+- **En Gmail web** (Chrome, Brave, Firefox): analiza cada correo que abres y,
+  si encuentra señales de suplantación, muestra un aviso sobre el mensaje con
+  el nivel de riesgo y el motivo de cada señal.
+- **En cualquier sitio**: el botón de la extensión muestra el dominio de la
+  pestaña tal como se lee en Unicode, con las letras no latinas resaltadas.
+- **Opciones**: activar o desactivar el análisis, idioma (español o inglés) y
+  marcas propias para vigilar (tu empresa, tu universidad…).
 
-```
-packages/
-  core/        motor de detección: función pura, sin dependencias de runtime
-  extension/   extensión Manifest V3 (WXT) para Chrome, Brave y Firefox
-docs/decisions ADRs
-```
-
-## Requisitos
-
-- Node 22 o superior
-- pnpm (se activa con `corepack enable`; la versión está fijada en `package.json`)
-
-## Uso
-
-```sh
-pnpm install
-pnpm test          # pruebas unitarias y de propiedades del motor
-pnpm typecheck
-```
-
-### Extensión
-
-```sh
-pnpm --filter @doppel/extension dev            # Chrome con recarga automática
-pnpm --filter @doppel/extension build          # .output/chrome-mv3
-pnpm --filter @doppel/extension build:firefox  # .output/firefox-mv3
-```
-
-Para cargarla a mano en Chrome o Brave: `chrome://extensions`, activar «Modo
-desarrollador», «Cargar descomprimida» y elegir `packages/extension/.output/chrome-mv3`.
-
-### Motor
-
-```ts
-import { analyze, analyzeUrl } from "@doppel/core";
-
-analyze({
-  version: 1,
-  from: { displayName: "Bаncolombia", address: "alertas@dominio-cualquiera.xyz" },
-  links: [],
-});
-// → { score: 90, level: "danger", signals: [brand-impersonation, mixed-script], … }
-
-analyzeUrl("https://xn--pypal-4ve.com/login"); // pаypal.com con «а» cirílica → danger
-```
+Doppel no detecta «contiene cirílico»: compara el *skeleton* de UTS #39 de
+cada nombre, dominio y enlace contra una lista de marcas de Latinoamérica, así
+que no penaliza correos legítimos en ruso, ucraniano o griego.
 
 | Señal | Peso |
 | --- | --- |
@@ -69,11 +32,77 @@ analyzeUrl("https://xn--pypal-4ve.com/login"); // pаypal.com con «а» ciríli
 
 Niveles: 0–29 sin aviso, 30–59 «Revisa con cuidado», 60+ «Posible suplantación».
 
-La lista de marcas está en `packages/core/src/data/brands.json`.
+## Métricas
 
-La extensión mínima solo pide el permiso `activeTab`: lee la URL de la pestaña
-cuando abres el popup, la pasa a Unicode y resalta las letras que no son del
-alfabeto latino. No tiene `host_permissions` ni hace peticiones de red.
+Sobre el corpus sintético de `corpus/` (300 correos), medido en cada PR:
+
+| Métrica | Valor | Objetivo |
+| --- | --- | --- |
+| Detección de phishing (100 correos) | 97,0 % | ≥ 95 % |
+| Falsos positivos (200 legítimos, 12 idiomas) | 1,0 % | < 1 % |
+| Tiempo por correo, p95 | ~1 ms | < 50 ms |
+
+Los dos falsos positivos son organizaciones reales cuyo nombre incluye una
+marca («Google Developer Group Medellín»); están en el corpus a propósito. El
+corpus es sintético: ver [ADR 0003](docs/decisions/0003-corpus-y-metricas.md).
+
+## Privacidad
+
+- Ninguna petición de red. Permisos: `activeTab` y `storage`; el content
+  script solo corre en `https://mail.google.com/*`.
+- El aviso se pinta en un Shadow DOM cerrado y solo con `textContent`.
+- `storage.local` guarda solo preferencias y marcas agregadas por ti.
+
+## Estructura
+
+```
+packages/
+  core/        motor de detección: función pura, sin dependencias de runtime
+  extension/   extensión Manifest V3 (WXT): adaptador de Gmail, banner, popup, opciones
+tools/eval/    generador del corpus y script de métricas
+corpus/        300 correos .eml etiquetados
+docs/          modelo de amenazas y ADRs
+```
+
+## Desarrollo
+
+Requisitos: Node 22.18 o superior y pnpm (`corepack enable` instala la versión
+fijada en `package.json`).
+
+```sh
+pnpm install
+pnpm test                                     # motor, adaptador y métricas
+pnpm typecheck
+pnpm --filter @doppel/extension dev           # Chrome con recarga automática
+pnpm --filter @doppel/extension dev:firefox
+pnpm --filter @doppel/extension build         # .output/chrome-mv3 (Chrome y Brave)
+pnpm --filter @doppel/extension build:firefox # .output/firefox-mv3
+pnpm --filter @doppel/extension zip           # paquetes para las tiendas
+pnpm --filter @doppel/extension e2e           # Playwright sobre fixtures de Gmail
+node tools/eval/evaluate.ts --errors          # métricas y correos mal clasificados
+```
+
+Para cargarla sin tienda en Chrome o Brave: `chrome://extensions` → «Modo
+desarrollador» → «Cargar descomprimida» → `packages/extension/.output/chrome-mv3`.
+En Firefox: `about:debugging` → «Este Firefox» → «Cargar complemento temporal»
+→ `packages/extension/.output/firefox-mv3/manifest.json`.
+
+Chrome estable ya no acepta `--load-extension`, así que las pruebas E2E usan el
+Chromium de Playwright, o el navegador que indiques con `PW_CHROMIUM_PATH`
+(por ejemplo `PW_CHROMIUM_PATH=/usr/bin/brave-browser`).
+
+La lista de marcas está en `packages/core/src/data/brands.json`. Las tablas de
+Unicode 17 se regeneran con `pnpm --filter @doppel/core gen:unicode`.
+
+## Límites conocidos
+
+Ver [docs/modelo-de-amenazas.md](docs/modelo-de-amenazas.md). En resumen: no
+detecta typosquatting solo con letras latinas (`bancolombla.com`), no verifica
+SPF/DKIM/DMARC por su cuenta, y en Gmail no lee `Authentication-Results`.
+
+## Seguridad
+
+Para reportar una vulnerabilidad de la extensión, ver [SECURITY.md](SECURITY.md).
 
 ## Licencia
 

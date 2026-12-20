@@ -2,6 +2,14 @@ import { defineConfig } from "wxt";
 
 export default defineConfig({
   manifestVersion: 3,
+  zip: {
+    artifactTemplate: "doppel-{{version}}-{{browser}}.zip",
+    sourcesTemplate: "doppel-{{version}}-sources.zip",
+    // Firefox Add-ons pide el código fuente completo para reproducir el build:
+    // eso incluye el motor (packages/core), no solo la extensión.
+    sourcesRoot: "../..",
+    excludeSources: ["corpus/**", "docs/img/**", "**/.output/**", "**/.wxt/**", "**/test-results/**", "**/.unicode-cache/**"],
+  },
   manifest: ({ browser }) => ({
     name: "__MSG_extName__",
     description: "__MSG_extDescription__",
@@ -18,7 +26,7 @@ export default defineConfig({
           browser_specific_settings: {
             gecko: {
               id: "doppel@doppel-extension",
-              strict_min_version: "140.0",
+              strict_min_version: "142.0",
               // Doppel no recopila ni transmite datos.
               data_collection_permissions: { required: ["none"] },
             },
